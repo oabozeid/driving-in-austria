@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driving in Austria — Vienna to Zell am See, September 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Palette taken from the Austrian traffic-sign specification itself */
+  --red:      #C4161C;   /* sign red - prohibition, give way, stop */
+  --blue:     #0B3D74;   /* sign blue - motorway, information */
+  --yellow:   #F2B705;   /* priority-road yellow */
+  --asphalt:  #1B1D1F;   /* ink */
+  --ink-2:    #55595E;
+  --ink-3:    #83888E;
+  --paper:    #E9EAEC;   /* reflective-sheeting grey */
+  --card:     #FFFFFF;
+  --line:     #C9CDD2;
+  --line-soft:#E1E4E7;
+  --green:    #1D7A4C;
+
+  --display: "Barlow Condensed", "Arial Narrow", Haettenschweiler, sans-serif;
+  --body:    "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --wrap: 940px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--asphalt);
+  font-family:var(--body); font-size:17px; line-height:1.55;
+  font-variant-numeric:tabular-nums;
+}
+.wrap{max-width:var(--wrap); margin:0 auto; padding:0 22px}
+
+/* ---------- signs ---------- */
+.sign{width:100%; height:auto; display:block}
+.sign-sm{width:56px}
+svg{shape-rendering:geometricPrecision}
+
+/* ---------- hero: motorway gantry ---------- */
+.gantry{background:var(--asphalt); padding:34px 0 0}
+.gantry .wrap{padding-bottom:34px}
+.board{
+  background:var(--blue); color:#fff; border:5px solid #fff; border-radius:8px;
+  padding:20px 24px 18px;
+}
+.board-top{
+  display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+  border-bottom:3px solid rgba(255,255,255,.45); padding-bottom:10px; margin-bottom:14px;
+  flex-wrap:wrap;
+}
+.board-kicker{font-family:var(--display); font-weight:600; letter-spacing:.14em; text-transform:uppercase; font-size:14px; opacity:.85}
+.board h1{
+  font-family:var(--display); font-weight:700; text-transform:uppercase;
+  font-size:clamp(30px,6.4vw,58px); line-height:.95; letter-spacing:-.005em; margin:0;
+}
+.board-route{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:14px}
+.shield{
+  font-family:var(--display); font-weight:700; font-size:20px; letter-spacing:.02em;
+  background:#fff; color:var(--blue); border-radius:5px; padding:2px 11px 1px;
+}
+.arrow{font-size:26px; line-height:1; opacity:.9}
+.board-sub{font-family:var(--mono); font-size:13px; letter-spacing:.02em; margin-top:14px; opacity:.9}
+.gantry-legs{display:flex; gap:0; height:26px}
+.gantry-legs div{flex:1; background:repeating-linear-gradient(90deg,#3a3d40 0 34px, transparent 34px 68px)}
+
+.strapline{background:var(--red); color:#fff}
+.strapline .wrap{
+  padding-top:11px; padding-bottom:11px;
+  font-family:var(--display); font-weight:600; text-transform:uppercase;
+  letter-spacing:.1em; font-size:15px;
+}
+
+/* ---------- generic blocks ---------- */
+main{padding:0 0 60px}
+section{padding:44px 0 4px; border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+.sec-head{display:flex; align-items:flex-start; gap:16px; margin-bottom:6px}
+.diamond{
+  flex:0 0 auto; width:30px; height:30px; background:var(--yellow);
+  border:2px solid #fff; outline:1px solid var(--line);
+  transform:rotate(45deg); margin-top:8px;
+  display:flex; align-items:center; justify-content:center;
+}
+.diamond span{
+  transform:rotate(-45deg); font-family:var(--mono); font-weight:600; font-size:12px; color:var(--asphalt);
+}
+.sec-titles{min-width:0}
+.eyebrow{
+  font-family:var(--display); font-weight:600; text-transform:uppercase; letter-spacing:.16em;
+  font-size:13px; color:var(--red); margin:0 0 1px;
+}
+h2{
+  font-family:var(--display); font-weight:700; text-transform:uppercase;
+  font-size:clamp(25px,4.4vw,36px); line-height:1.02; margin:0 0 4px; letter-spacing:.005em;
+}
+.lede{color:var(--ink-2); margin:0 0 22px; max-width:62ch}
+h3{
+  font-family:var(--display); font-weight:600; text-transform:uppercase; letter-spacing:.07em;
+  font-size:20px; margin:30px 0 10px; color:var(--asphalt);
+}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+
+/* ---------- the sign rail: the document's spine ---------- */
+.rule{
+  display:grid; grid-template-columns:92px 1fr; gap:0 24px;
+  padding:18px 0; border-top:1px solid var(--line-soft);
+  align-items:start;
+}
+.rule:first-of-type{border-top:1px solid var(--line-soft)}
+.rule-sign{position:sticky; top:14px}
+.rule-cap{
+  font-family:var(--mono); font-size:10.5px; line-height:1.3; color:var(--ink-3);
+  text-align:center; margin-top:7px; letter-spacing:.01em;
+}
+.rule-body>:last-child{margin-bottom:0}
+.rule h4{
+  font-family:var(--display); font-weight:600; text-transform:uppercase; letter-spacing:.06em;
+  font-size:18.5px; margin:0 0 6px;
+}
+.rule-body ul{margin:8px 0 12px; padding-left:19px}
+.rule-body li{margin-bottom:5px}
+
+/* ---------- cards / callouts ---------- */
+.card{background:var(--card); border:1px solid var(--line); border-radius:6px; padding:18px 20px; margin:16px 0}
+.card>:last-child{margin-bottom:0}
+.card h4{font-family:var(--display); font-weight:600; text-transform:uppercase; letter-spacing:.06em; font-size:18px; margin:0 0 8px}
+
+.alert{border-left:6px solid var(--red); background:#fff}
+.alert h4{color:var(--red)}
+.ok{border-left:6px solid var(--green); background:#fff}
+.ok h4{color:var(--green)}
+.note{border-left:6px solid var(--blue); background:#fff}
+.note h4{color:var(--blue)}
+
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+
+/* ---------- key facts strip ---------- */
+.facts{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin:22px 0 6px}
+.fact{background:var(--card); padding:14px 16px}
+.fact dt{font-family:var(--display); font-weight:600; text-transform:uppercase; letter-spacing:.1em; font-size:12px; color:var(--ink-3); margin-bottom:2px}
+.fact dd{margin:0; font-family:var(--mono); font-weight:600; font-size:17px}
+.fact dd small{font-family:var(--body); font-weight:400; font-size:14px; color:var(--ink-2); display:block; letter-spacing:0}
+
+/* ---------- tables ---------- */
+table{width:100%; border-collapse:collapse; margin:14px 0 18px; background:var(--card); font-size:16px}
+caption{
+  text-align:left; font-family:var(--display); font-weight:600; text-transform:uppercase;
+  letter-spacing:.08em; font-size:15px; padding-bottom:7px;
+}
+th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top}
+thead th{
+  background:var(--asphalt); color:#fff; font-family:var(--display); font-weight:600;
+  text-transform:uppercase; letter-spacing:.07em; font-size:14px; border-color:var(--asphalt);
+}
+td.num, th.num{font-family:var(--mono); font-size:15px; white-space:nowrap}
+tbody tr:nth-child(even) td{background:#FAFBFB}
+
+/* ---------- quick panel ---------- */
+.first{background:var(--card); border:2px solid var(--asphalt); border-radius:6px; padding:22px 24px; margin:30px 0 8px}
+.first h2{margin-bottom:14px}
+.first ol{margin:0; padding-left:0; list-style:none; counter-reset:f}
+.first li{
+  counter-increment:f; padding:11px 0 11px 46px; position:relative;
+  border-top:1px solid var(--line-soft);
+}
+.first li:first-child{border-top:none; padding-top:0}
+.first li::before{
+  content:counter(f,decimal-leading-zero); position:absolute; left:0; top:11px;
+  font-family:var(--mono); font-weight:600; font-size:14px; color:#fff;
+  background:var(--red); border-radius:3px; padding:2px 7px;
+}
+.first li:first-child::before{top:0}
+
+/* ---------- sign glossary ---------- */
+.glossary{display:grid; grid-template-columns:repeat(4,1fr); gap:20px 16px; margin:20px 0 8px}
+.gl{text-align:center}
+.gl svg{width:82px; margin:0 auto}
+.gl b{display:block; font-family:var(--display); font-weight:600; text-transform:uppercase; letter-spacing:.05em; font-size:15px; margin-top:8px; line-height:1.15}
+.gl span{display:block; font-size:14px; color:var(--ink-2); line-height:1.3; margin-top:2px}
+
+/* ---------- checklist ---------- */
+.check{list-style:none; margin:12px 0; padding:0}
+.check li{position:relative; padding:8px 0 8px 34px; border-bottom:1px solid var(--line-soft)}
+.check li::before{
+  content:""; position:absolute; left:0; top:11px; width:17px; height:17px;
+  border:2px solid var(--asphalt); border-radius:3px; background:#fff;
+}
+
+/* ---------- misc ---------- */
+.kbd{font-family:var(--mono); font-size:.92em; background:#fff; border:1px solid var(--line); border-radius:3px; padding:1px 5px}
+.de{font-style:italic; color:var(--ink-2)}
+.big{font-family:var(--mono); font-weight:600}
+footer{background:var(--asphalt); color:#9BA1A7; padding:30px 0 40px; font-size:14.5px}
+footer a{color:#fff}
+footer h4{font-family:var(--display); font-weight:600; text-transform:uppercase; letter-spacing:.1em; color:#fff; font-size:15px; margin:0 0 8px}
+
+@media (max-width:760px){
+  body{font-size:16.5px}
+  .rule{grid-template-columns:1fr; gap:0}
+  .rule-sign{position:static; width:78px; margin-bottom:10px}
+  .rule-cap{text-align:left}
+  .grid2,.grid3,.facts{grid-template-columns:1fr}
+  .glossary{grid-template-columns:repeat(2,1fr)}
+}
+
+@media print{
+  body{background:#fff; font-size:11pt}
+  .gantry,.strapline,footer,thead th{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  section{page-break-inside:auto; padding-top:20px}
+  .rule,.card,table,.gl{page-break-inside:avoid}
+  h2,h3{page-break-after:avoid}
+  .rule-sign{position:static}
+  a{text-decoration:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+  <meta name="theme-color" content="#1B1D1F">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32">
+  <meta name="apple-mobile-web-app-title" content="Driving in Austria">
+</head>
+<body>
+
+<!-- ============ SVG SPRITE: Austrian road signs ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- GIVE WAY / Vorrang geben -->
+    <symbol id="s-yield" viewBox="0 0 100 100">
+      <path d="M50 95 L3 13 H97 Z" fill="#C4161C"/>
+      <path d="M50 82 L15 21 H85 Z" fill="#fff"/>
+    </symbol>
+    <!-- STOP / Halt -->
+    <symbol id="s-stop" viewBox="0 0 100 100">
+      <path d="M30.5 4h39L96 30.5v39L69.5 96h-39L4 69.5v-39Z" fill="#C4161C"/>
+      <path d="M33 12h34L88 33v34L67 88H33L12 67V33Z" fill="none" stroke="#fff" stroke-width="3.5"/>
+      <text x="50" y="59" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="25" fill="#fff" letter-spacing="1">STOP</text>
+    </symbol>
+    <!-- PRIORITY ROAD / Vorrangstraße -->
+    <symbol id="s-priority" viewBox="0 0 100 100">
+      <path d="M50 3 97 50 50 97 3 50Z" fill="#fff"/>
+      <path d="M50 15 85 50 50 85 15 50Z" fill="#F2B705"/>
+    </symbol>
+    <!-- SPEED LIMITS -->
+    <!-- DIAGRAM: priority to the right at an unsigned junction -->
+    <symbol id="s-rightfirst" viewBox="0 0 100 100">
+      <rect x="0" y="0" width="100" height="100" fill="#E9EAEC"/>
+      <rect x="0" y="36" width="100" height="28" fill="#55595E"/>
+      <rect x="36" y="0" width="28" height="100" fill="#55595E"/>
+      <g stroke="#fff" stroke-width="2" stroke-dasharray="6 6" opacity=".7">
+        <line x1="0" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="100"/>
+      </g>
+      <rect x="36" y="36" width="28" height="28" fill="#55595E"/>
+      <!-- you, coming from below -->
+      <rect x="43" y="74" width="14" height="20" rx="3" fill="#0B3D74"/>
+      <path d="M50 68 l-6 8h12Z" fill="#0B3D74"/>
+      <!-- car from the right, has priority -->
+      <rect x="76" y="41" width="20" height="14" rx="3" fill="#C4161C"/>
+      <path d="M70 48 l8-6v12Z" fill="#C4161C"/>
+      <text x="14" y="26" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#C4161C">1</text>
+      <text x="80" y="86" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#0B3D74">2</text>
+    </symbol>
+    <symbol id="s-sp50" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#C4161C"/><circle cx="50" cy="50" r="36" fill="#fff"/>
+      <text x="50" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="44" fill="#1B1D1F">50</text>
+    </symbol>
+    <symbol id="s-sp130" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#C4161C"/><circle cx="50" cy="50" r="36" fill="#fff"/>
+      <text x="50" y="64" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="38" fill="#1B1D1F">130</text>
+    </symbol>
+    <!-- IG-L speed limit (limit + supplementary plate) -->
+    <symbol id="s-igl" viewBox="0 0 100 118">
+      <circle cx="50" cy="47" r="44" fill="#C4161C"/><circle cx="50" cy="47" r="34" fill="#fff"/>
+      <text x="50" y="60" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="35" fill="#1B1D1F">100</text>
+      <rect x="14" y="95" width="72" height="21" fill="#fff" stroke="#1B1D1F" stroke-width="3"/>
+      <text x="50" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="13" fill="#1B1D1F">IG-L</text>
+    </symbol>
+    <!-- MOTORWAY / Autobahn -->
+    <symbol id="s-motorway" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <path d="M22 88 L40 22 h20 l18 66 h-12 L34 30 h-1 L34 88Z" fill="#fff" opacity="0"/>
+      <path d="M27 88 L41 24 h5 l-8 64Z" fill="#fff"/>
+      <path d="M73 88 L59 24 h-5 l8 64Z" fill="#fff"/>
+      <rect x="47" y="34" width="6" height="12" fill="#fff"/>
+      <rect x="47" y="54" width="6" height="12" fill="#fff"/>
+      <rect x="47" y="74" width="6" height="12" fill="#fff"/>
+      <path d="M30 18 h40 v6 H30Z" fill="#fff"/>
+      <rect x="26" y="12" width="7" height="14" fill="#fff"/>
+      <rect x="67" y="12" width="7" height="14" fill="#fff"/>
+    </symbol>
+    <!-- EXPRESSWAY / Autostraße -->
+    <symbol id="s-express" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <path d="M20 62c0-4 3-16 6-20 2-3 5-4 24-4s22 1 24 4c3 4 6 16 6 20v16a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3v-4H35v4a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#fff"/>
+      <path d="M30 60c1-6 3-12 5-14 2-2 6-2 15-2s13 0 15 2c2 2 4 8 5 14Z" fill="#0B3D74"/>
+      <circle cx="31" cy="68" r="4" fill="#0B3D74"/><circle cx="69" cy="68" r="4" fill="#0B3D74"/>
+    </symbol>
+    <!-- ORTSTAFEL / town begins -->
+    <symbol id="s-ortstafel" viewBox="0 0 130 60">
+      <rect x="2" y="2" width="126" height="56" fill="#fff" stroke="#1B1D1F" stroke-width="3"/>
+      <text x="65" y="39" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="23" fill="#1B1D1F">KAPRUN</text>
+    </symbol>
+    <!-- ORTSENDE / town ends -->
+    <symbol id="s-ortsende" viewBox="0 0 130 60">
+      <rect x="2" y="2" width="126" height="56" fill="#fff" stroke="#1B1D1F" stroke-width="3"/>
+      <text x="65" y="39" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="23" fill="#1B1D1F">KAPRUN</text>
+      <path d="M10 54 L120 6" stroke="#C4161C" stroke-width="6"/>
+    </symbol>
+    <!-- PEDESTRIAN CROSSING / Schutzweg -->
+    <symbol id="s-crossing" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <path d="M50 14 92 88 H8Z" fill="#fff"/>
+      <g fill="#1B1D1F">
+        <rect x="28" y="76" width="44" height="4"/><rect x="28" y="70" width="44" height="4"/>
+        <rect x="31" y="64" width="38" height="4"/><rect x="34" y="58" width="32" height="4"/>
+        <circle cx="53" cy="34" r="5"/>
+        <path d="M50 40h7l6 14-4 2-4-9v9l5 12h-5l-5-11-4 11h-5l6-16v-8Z"/>
+      </g>
+    </symbol>
+    <!-- ROUNDABOUT / Kreisverkehr -->
+    <symbol id="s-roundabout" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#0B3D74"/>
+      <g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="butt">
+        <path d="M50 22a28 28 0 0 1 24 14"/>
+        <path d="M74 64a28 28 0 0 1-48 0"/>
+        <path d="M26 36a28 28 0 0 1 8-9"/>
+      </g>
+      <path d="M79 30l6 14-15-2Z" fill="#fff"/>
+      <path d="M21 71l-6-14 15 2Z" fill="#fff"/>
+      <path d="M40 20l-8 10 12 5Z" fill="#fff"/>
+    </symbol>
+    <!-- ONE WAY / Einbahn -->
+    <symbol id="s-oneway" viewBox="0 0 130 60">
+      <rect x="2" y="2" width="126" height="56" fill="#0B3D74"/>
+      <path d="M24 30h62m0 0-16-13m16 13-16 13" stroke="#fff" stroke-width="7" fill="none"/>
+    </symbol>
+    <!-- NO ENTRY / Einfahrt verboten -->
+    <symbol id="s-noentry" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#C4161C"/>
+      <rect x="18" y="42" width="64" height="16" fill="#fff"/>
+    </symbol>
+    <!-- NO PARKING / Parken verboten -->
+    <symbol id="s-nopark" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#C4161C"/>
+      <circle cx="50" cy="50" r="38" fill="#0B3D74"/>
+      <path d="M23 71 L77 29" stroke="#C4161C" stroke-width="9"/>
+    </symbol>
+    <!-- KURZPARKZONE -->
+    <symbol id="s-kurzpark" viewBox="0 0 130 132">
+      <circle cx="65" cy="42" r="39" fill="#C4161C"/>
+      <circle cx="65" cy="42" r="31" fill="#0B3D74"/>
+      <path d="M43 62 L87 22" stroke="#C4161C" stroke-width="8"/>
+      <rect x="6" y="88" width="118" height="40" fill="#fff" stroke="#1B1D1F" stroke-width="3"/>
+      <text x="65" y="104" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="15" fill="#1B1D1F">KURZPARKZONE</text>
+      <text x="65" y="120" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="13" fill="#1B1D1F">MO–FR 9–22 · 2 Std</text>
+    </symbol>
+    <!-- TUNNEL -->
+    <symbol id="s-tunnel" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <path d="M20 84V52a30 30 0 0 1 60 0v32Z" fill="#fff"/>
+      <path d="M36 84V54a14 14 0 0 1 28 0v30Z" fill="#0B3D74"/>
+    </symbol>
+    <!-- SECTION CONTROL -->
+    <symbol id="s-section" viewBox="0 0 130 74">
+      <rect x="2" y="2" width="126" height="70" fill="#fff" stroke="#1B1D1F" stroke-width="3"/>
+      <g fill="#1B1D1F">
+        <rect x="30" y="18" width="46" height="26" rx="3"/>
+        <path d="M76 26l16-8v28l-16-8Z"/>
+        <rect x="38" y="12" width="14" height="7" rx="2"/>
+      </g>
+      <text x="65" y="63" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="14" fill="#1B1D1F">SECTION CONTROL</text>
+    </symbol>
+    <!-- STEEP DESCENT / Gefälle -->
+    <symbol id="s-descent" viewBox="0 0 100 92">
+      <path d="M50 4 97 86H3Z" fill="#C4161C"/>
+      <path d="M50 20 84 79H16Z" fill="#fff"/>
+      <path d="M26 70 L74 44" stroke="#1B1D1F" stroke-width="5"/>
+      <text x="50" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#1B1D1F">12%</text>
+    </symbol>
+    <!-- SNOW CHAINS / Schneekettenpflicht -->
+    <symbol id="s-chains" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#0B3D74"/>
+      <circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="9"/>
+      <circle cx="50" cy="50" r="13" fill="none" stroke="#fff" stroke-width="6"/>
+      <g stroke="#fff" stroke-width="4">
+        <path d="M50 20v-8M50 88v-8M20 50h-8M88 50h-8M29 29l-6-6M77 77l-6-6M71 29l6-6M23 77l6-6"/>
+      </g>
+    </symbol>
+    <!-- LEVEL CROSSING / Andreaskreuz -->
+    <symbol id="s-crossbuck" viewBox="0 0 130 60">
+      <path d="M8 8 L122 52 L118 60 L4 16Z" fill="#fff" stroke="#C4161C" stroke-width="3"/>
+      <path d="M122 8 L8 52 L12 60 L126 16Z" fill="#fff" stroke="#C4161C" stroke-width="3"/>
+    </symbol>
+    <!-- RESIDENTIAL STREET / Wohnstraße -->
+    <symbol id="s-wohn" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <path d="M14 40 26 26 38 40v22H14Z" fill="#fff"/>
+      <path d="M62 40 74 26 86 40v22H62Z" fill="#fff"/>
+      <g fill="#fff">
+        <circle cx="47" cy="40" r="5"/><path d="M43 47h8l4 13h-4l-1-6v22h-3V62h-2v14h-3V60l-1 6h-4Z"/>
+        <circle cx="58" cy="52" r="4"/><path d="M55 58h6l3 10h-3v14h-3V72h-1v10h-3V68h-2Z"/>
+      </g>
+      <rect x="14" y="84" width="72" height="4" fill="#fff"/>
+    </symbol>
+    <!-- MEETING ZONE / Begegnungszone -->
+    <symbol id="s-begegnung" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <g fill="#fff">
+        <circle cx="22" cy="26" r="6"/><path d="M17 34h10l5 16h-5l-2-7v22h-4V56h-2v9h-4V50l-2 7h-5Z"/>
+        <circle cx="50" cy="24" r="5"/><path d="M46 31h8l4 12-3 1-2-5v10l4 12h-4l-3-8-3 8h-4l4-14v-9l-2 6-3-1Z"/>
+        <path d="M62 74c0-3 2-11 4-14 1-2 3-2 16-2s15 0 16 2h-2v18h-6v-3H70v3h-6Z" transform="translate(-6,0) scale(.9) translate(0,6)"/>
+      </g>
+      <text x="50" y="90" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="15" fill="#fff">20</text>
+    </symbol>
+    <!-- HOSPITAL / first aid -->
+    <symbol id="s-firstaid" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <rect x="40" y="18" width="20" height="64" fill="#fff"/>
+      <rect x="18" y="40" width="64" height="20" fill="#fff"/>
+    </symbol>
+    <!-- VIGNETTE (stylised toll sticker) -->
+    <symbol id="s-vignette" viewBox="0 0 100 100">
+      <rect x="6" y="14" width="88" height="72" rx="5" fill="#C4161C"/>
+      <rect x="14" y="22" width="72" height="56" rx="3" fill="none" stroke="#fff" stroke-width="3"/>
+      <text x="50" y="52" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="26" fill="#fff">2026</text>
+      <text x="50" y="68" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="13" fill="#fff">VIGNETTE</text>
+    </symbol>
+    <!-- CHILD SEAT -->
+    <symbol id="s-childseat" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <path d="M26 82V44c0-12 8-22 22-22h10v14H50c-6 0-8 4-8 10v36Z" fill="#fff"/>
+      <path d="M42 62h34v14H42Z" fill="#fff"/>
+      <circle cx="62" cy="36" r="9" fill="#fff"/>
+    </symbol>
+    <!-- PHONE BAN -->
+    <symbol id="s-phone" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#C4161C"/>
+      <circle cx="50" cy="50" r="38" fill="#fff"/>
+      <rect x="38" y="24" width="24" height="52" rx="4" fill="#1B1D1F"/>
+      <rect x="42" y="30" width="16" height="34" fill="#fff"/>
+      <path d="M20 74 L80 26" stroke="#C4161C" stroke-width="9"/>
+    </symbol>
+    <!-- ALCOHOL BAN -->
+    <symbol id="s-alcohol" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#C4161C"/>
+      <circle cx="50" cy="50" r="38" fill="#fff"/>
+      <path d="M34 24h32l-13 24v22h9v6H38v-6h9V48Z" fill="#1B1D1F"/>
+      <path d="M20 74 L80 26" stroke="#C4161C" stroke-width="9"/>
+    </symbol>
+    <!-- SEAT BELT -->
+    <symbol id="s-belt" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <circle cx="42" cy="26" r="9" fill="#fff"/>
+      <path d="M30 40h20l6 46h-9l-5-30-4 30h-9Z" fill="#fff"/>
+      <path d="M26 38 L74 78 l-6 7 L20 45Z" fill="#fff"/>
+      <rect x="60" y="60" width="16" height="12" rx="2" fill="#fff"/>
+    </symbol>
+    <!-- WARNING TRIANGLE + VEST kit -->
+    <symbol id="s-kit" viewBox="0 0 100 100">
+      <path d="M50 12 94 88H6Z" fill="#C4161C"/>
+      <path d="M50 30 79 80H21Z" fill="#fff"/>
+      <rect x="46" y="44" width="8" height="20" fill="#C4161C"/>
+      <rect x="46" y="68" width="8" height="8" fill="#C4161C"/>
+    </symbol>
+    <!-- FUEL -->
+    <symbol id="s-fuel" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <path d="M24 84V24a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v60Z" fill="#fff"/>
+      <rect x="30" y="26" width="22" height="16" fill="#0B3D74"/>
+      <path d="M64 40h8a4 4 0 0 1 4 4v22a5 5 0 0 0 10 0V42l-8-10" fill="none" stroke="#fff" stroke-width="5"/>
+      <rect x="18" y="84" width="46" height="6" fill="#fff"/>
+    </symbol>
+    <!-- PARKING DISC / Parkscheibe -->
+    <symbol id="s-parkdisc" viewBox="0 0 100 100">
+      <rect x="6" y="10" width="88" height="80" rx="4" fill="#0B3D74"/>
+      <text x="50" y="26" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="12" fill="#fff">ANKUNFTSZEIT</text>
+      <circle cx="50" cy="57" r="26" fill="#fff"/>
+      <g stroke="#1B1D1F" stroke-width="2">
+        <line x1="50" y1="33" x2="50" y2="38"/><line x1="74" y1="57" x2="69" y2="57"/>
+        <line x1="50" y1="81" x2="50" y2="76"/><line x1="26" y1="57" x2="31" y2="57"/>
+      </g>
+      <text x="50" y="52" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#1B1D1F">12</text>
+      <path d="M50 57 L50 43 M50 57 L63 62" stroke="#C4161C" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      <circle cx="50" cy="57" r="3" fill="#C4161C"/>
+    </symbol>
+    <!-- PUBLIC TRANSPORT -->
+    <symbol id="s-bus" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <rect x="20" y="20" width="60" height="54" rx="7" fill="#fff"/>
+      <rect x="27" y="28" width="46" height="20" rx="2" fill="#0B3D74"/>
+      <circle cx="33" cy="60" r="5" fill="#0B3D74"/><circle cx="67" cy="60" r="5" fill="#0B3D74"/>
+      <rect x="24" y="74" width="10" height="10" rx="2" fill="#fff"/>
+      <rect x="66" y="74" width="10" height="10" rx="2" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ HERO ============ -->
+<header class="gantry">
+  <div class="wrap">
+    <div class="board">
+      <div class="board-top">
+        <span class="board-kicker">Driver briefing · September 2026</span>
+        <span class="board-kicker">Mercedes Vito · 9 seats · 7 people + baby</span>
+      </div>
+      <h1>Driving in Austria</h1>
+      <div class="board-route">
+        <span class="shield">A1</span><span class="arrow">&rarr;</span>
+        <span class="shield">A10</span><span class="arrow">&rarr;</span>
+        <span class="shield">B311</span>
+        <span style="font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin-left:6px">Wien &rarr; Zell am See</span>
+      </div>
+      <div class="board-sub">≈ 385 km · 4 h 15 min without stops · plan 5 h 30 with a baby on board</div>
+    </div>
+  </div>
+  <div class="gantry-legs"><div></div></div>
+</header>
+
+<div class="strapline"><div class="wrap">Austria enforces quietly and automatically. Almost nobody flags you down — the fine arrives by post weeks later.</div></div>
+
+<main>
+<div class="wrap">
+
+<!-- ============ READ THIS FIRST ============ -->
+<div class="first">
+  <h2>If you read nothing else, read this</h2>
+  <ol>
+    <li><b>Carry an International Driving Permit with your Egyptian licence.</b> An Egyptian licence alone is not valid here, because it is not written in German and not in the A–E class system. Get the IDP in Egypt before you fly. Without it, the rental desk can refuse the van and your insurance can be challenged after a crash.</li>
+    <li><b>Check the van has a valid vignette (motorway toll) on its plate</b> before you leave the rental car park. Rentals usually do. If it doesn't, you owe €200 the first time a camera sees you.</li>
+    <li><b>The baby must be in a proper rear-facing seat, and never in front of a live airbag.</b> This is the one offence that goes on a driving record, not just a fine.</li>
+    <li><b>When traffic on a motorway stops, move aside immediately</b> to open the emergency corridor — before you see or hear anything. Austrians do this automatically. See <a href="#motorway">Rettungsgasse</a>.</li>
+    <li><b>Speed cameras allow roughly 3 km/h.</b> There is no unofficial 10 % cushion. Set the cruise control to the sign, not above it.</li>
+    <li><b>Stop for anyone standing at a zebra crossing.</b> Pedestrians step out expecting you to stop, and they are legally right to.</li>
+  </ol>
+</div>
+
+<dl class="facts">
+  <div class="fact"><dt>Drive on</dt><dd>THE RIGHT<small>Overtake on the left only</small></dd></div>
+  <div class="fact"><dt>Alcohol limit</dt><dd>0.05 %<small>0.5 g per litre of blood</small></dd></div>
+  <div class="fact"><dt>Emergency</dt><dd>112<small>Works from any phone, free</small></dd></div>
+</dl>
+
+<!-- ============ 1. DOCUMENTS ============ -->
+<section id="documents">
+  <div class="sec-head">
+    <div class="diamond"><span>1</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Führerschein &amp; Papiere</p>
+      <h2>Documents: get this right before you fly</h2>
+    </div>
+  </div>
+  <p class="lede">This is the only part of the trip you cannot fix once you have landed. Everything else can be bought at a petrol station.</p>
+
+  <div class="card alert">
+    <h4>Your Egyptian licence needs a companion document</h4>
+    <p>Austria recognises Egyptian driving licences. As a visitor (not a resident), yours is valid for <b>12 months from the day you enter the country</b>, provided you are 18 or over.</p>
+    <p><b>But</b> a foreign licence is only valid in Austria together with an International Driving Permit or an official translation, unless it is written in German or divided into the European classes A to E. An Egyptian licence is neither. So the IDP is effectively compulsory for you.</p>
+    <p>Apply for the IDP in Egypt (the automobile club that issues them there) <b>before you travel</b>. It cannot be issued to you in Austria — an IDP must come from the country that issued your licence. It is only valid alongside the original licence, so carry both.</p>
+  </div>
+
+  <h3>What to have in the van, every day</h3>
+  <ul>
+    <li><b>Original Egyptian driving licence</b> — the physical card, not a photo.</li>
+    <li><b>International Driving Permit</b> — kept with the licence.</li>
+    <li><b>Passport</b> (and residence card / visa if relevant).</li>
+    <li><b>Rental agreement</b> and the vehicle registration document <span class="de">(Zulassungsschein)</span> — the rental company puts this in the glovebox. Check it is there at pick-up.</li>
+    <li><b>Insurance paperwork</b> from the rental company, including the accident report form.</li>
+  </ul>
+  <p>Not carrying your licence or registration when stopped is a small fine (roughly €25–75), but <i>refusing</i> to hand them over costs considerably more. Just give them over politely.</p>
+
+  <div class="card note">
+    <h4>One extra person on the licence</h4>
+    <p>If anyone else in the group might drive, they must be named on the rental contract <b>and</b> hold their own licence plus IDP. An unlisted driver voids the rental insurance completely. With seven adults in a van it is tempting to swap on a long day — don't, unless the paperwork covers it.</p>
+  </div>
+</section>
+
+<!-- ============ 2. THE VAN ============ -->
+<section id="van">
+  <div class="sec-head">
+    <div class="diamond"><span>2</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Das Fahrzeug</p>
+      <h2>The van: five checks at pick-up</h2>
+    </div>
+  </div>
+  <p class="lede">A loaded 9-seater is a different vehicle from the car you drive at home. It is longer, taller, heavier, and it stops later. Ten minutes in the car park saves a week of surprises.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-express"/></svg><div class="rule-cap">Check the weight plate</div></div>
+    <div class="rule-body">
+      <h4>Confirm it is under 3.5 tonnes</h4>
+      <p>Read the <b>maximum authorised mass</b> <span class="de">(höchstzulässiges Gesamtgewicht)</span> on the registration document. A Vito Tourer is normally around 3.0–3.2 t, which keeps you in the ordinary car category.</p>
+      <p>If it were over 3.5 t, everything changes: a different toll system (an electronic GO-Box instead of a vignette), lower speed limits, and a stricter alcohol limit. Almost certainly not your case — but confirm it, because the whole of this guide assumes under 3.5 t.</p>
+      <p>Your licence category is also fine: a standard car licence covers a vehicle up to 3.5 t carrying up to 8 passengers plus the driver. Nine seats total is exactly at the limit, not over it.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-tunnel"/></svg><div class="rule-cap">Know your height</div></div>
+    <div class="rule-body">
+      <h4>Write the height on a sticky note</h4>
+      <p>Vito Tourers sit around 1.90 m tall depending on the version and roof rails. Many Vienna underground car parks are capped at <b>1.90 m</b> or <b>2.00 m</b>, and the barrier is a steel bar, not a suggestion. Roof damage is not covered by most rental excess waivers.</p>
+      <p>Find the exact figure at pick-up, write it on tape on the dashboard, and read the height sign at every garage entrance before you commit. In Zell am See and Kaprun, hotel garages are often tighter than city ones.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-kit"/></svg><div class="rule-cap">Legally required kit</div></div>
+    <div class="rule-body">
+      <h4>Warning triangle, first-aid kit, high-visibility vest</h4>
+      <p>All three must be in the vehicle. Rental cars come with them, but check — you are the one who gets fined.</p>
+      <p><b>Keep the vest inside the cabin, not in the boot.</b> The rule is that you must be able to put it on <i>before</i> getting out. If you break down on a motorway or expressway outside a town, you must wear it while you are outside the vehicle.</p>
+      <p>With seven people, buy six more vests. They cost about €3 each at any petrol station or supermarket. If you all have to get out on a hard shoulder at dusk, you will be glad.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-fuel"/></svg><div class="rule-cap">Fuel and AdBlue</div></div>
+    <div class="rule-body">
+      <h4>Almost certainly diesel</h4>
+      <p>Confirm the fuel type and note it — the filler flap usually says. Diesel pumps in Austria are black; petrol is green. Putting petrol in a diesel van is an expensive day.</p>
+      <p>Modern diesels also use <b>AdBlue</b>. On a week's driving you will probably not need to top it up, but if a warning appears, AdBlue is sold at motorway service stations. Ignoring it eventually stops the engine from restarting.</p>
+      <p>Motorway service stations are noticeably more expensive than ones in towns. Filling up in Zell am See or St. Johann rather than on the A10 saves real money on a 70-litre tank.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-childseat"/></svg><div class="rule-cap">Seats and mirrors</div></div>
+    <div class="rule-body">
+      <h4>Set it up before you leave the car park</h4>
+      <ul>
+        <li>Fit and test the baby seat while parked and unhurried. Find the ISOFIX anchors and the top-tether point in advance.</li>
+        <li>Adjust both wing mirrors for the extra length — a Vito has a long rear overhang and a big blind spot on the passenger side.</li>
+        <li>Check the reversing camera works, and reverse-park once in the empty part of the car park to calibrate your sense of the back end.</li>
+        <li>Photograph every existing scratch, the wheels, the roof and the interior. Email the photos to yourself with a timestamp.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card note">
+    <h4>Loading seven people plus luggage</h4>
+    <p>Keep heavy bags low and forward, ahead of the rear axle. Nothing loose above shoulder height in the cabin — in an emergency stop, a hard suitcase behind the last row becomes a projectile. If the rear row folds, use the boot floor properly rather than stacking to the roof.</p>
+    <p>A fully loaded van also needs <b>noticeably more braking distance</b> than you are used to. Add a car length or two to every gap, especially downhill in the mountains.</p>
+  </div>
+</section>
+
+<!-- ============ 3. TOLLS ============ -->
+<section id="tolls">
+  <div class="sec-head">
+    <div class="diamond"><span>3</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Vignette &amp; Maut</p>
+      <h2>Tolls: the vignette, and the roads that cost extra</h2>
+    </div>
+  </div>
+  <p class="lede">Austria has two separate systems. One sticker (or digital equivalent) covers the whole motorway network. A handful of alpine roads then charge on top. Your route needs the first; some of your day trips need the second.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-vignette"/></svg><div class="rule-cap">Vignette 2026<br>fire red</div></div>
+    <div class="rule-body">
+      <h4>The vignette covers every motorway and expressway</h4>
+      <p>Any vehicle up to 3.5 t needs one to use roads marked <b>A</b> (Autobahn) or <b>S</b> (Schnellstraße). You need it from the first metre. Cameras check number plates automatically across the network, and they are very effective.</p>
+      <p><b>Rental cars from Austrian branches almost always already have a digital vignette registered to the plate.</b> Ask the desk to confirm, and if you want certainty you can check the plate yourself at <span class="kbd">evidenz.asfinag.at</span>.</p>
+      <table>
+        <caption>2026 car vignette prices (up to 3.5 t)</caption>
+        <thead><tr><th>Product</th><th class="num">Price</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>1 day</td><td class="num">€9.60</td><td>Valid immediately</td></tr>
+          <tr><td>10 days</td><td class="num">€12.80</td><td>The right one for a week's trip</td></tr>
+          <tr><td>2 months</td><td class="num">€32.00</td><td>See the 18-day warning below</td></tr>
+          <tr><td>1 year</td><td class="num">€106.80</td><td>Runs 1 Dec 2025 – 31 Jan 2027</td></tr>
+        </tbody>
+      </table>
+      <p>Buy from the official shop <span class="kbd">shop.asfinag.at</span>, from a petrol station, from a newsagent <span class="de">(Trafik)</span>, or from an ÖAMTC or ARBÖ office. Ignore third-party sites that add a markup.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-noentry"/></svg><div class="rule-cap">€200 if you're caught</div></div>
+    <div class="rule-body">
+      <h4>Two traps that catch visitors</h4>
+      <ul>
+        <li><b>The 18-day rule.</b> If you buy a digital 2-month or annual vignette <i>online as a private person</i>, EU consumer law gives you a withdrawal period and it only becomes valid on the 18th day. The 1-day and 10-day digital vignettes are exempt and work immediately — as does anything bought in person at a petrol station or motoring club.</li>
+        <li><b>A typo in the number plate.</b> A digital vignette is tied to the exact plate. One wrong character and it does not exist as far as the cameras are concerned.</li>
+      </ul>
+      <p>Driving without a valid vignette triggers a <b>substitute toll of €200</b> for a car (raised from €120 in January 2026). Pay it and the matter closes. Refuse or ignore the letter, and the district authority opens administrative proceedings with fines from <b>€300 to €3,000</b>.</p>
+    </div>
+  </div>
+
+  <div class="card ok">
+    <h4>Good news for your main drive: no tunnel toll needed</h4>
+    <p>The A10 Tauern motorway charges an extra toll — but only on the section between the <b>Flachau</b> and <b>Rennweg</b> junctions, which is where the Tauern and Katschberg tunnels are. That is south of where you turn off.</p>
+    <p>Vienna → Zell am See runs <b>A1 west to Salzburg → A10 south → exit at Bischofshofen / St. Johann im Pongau → B311 through the valley to Zell am See</b>. You leave the A10 well before the toll station. The vignette alone is enough.</p>
+  </div>
+
+  <h3>Roads around Zell am See that charge separately</h3>
+  <table>
+    <caption>Extra tolls, 2026 rates for a car</caption>
+    <thead><tr><th>Road</th><th class="num">Car day ticket</th><th>Worth knowing</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Grossglockner High Alpine Road</b><br><span class="de">Großglockner Hochalpenstraße</span></td>
+        <td class="num">€46.50</td>
+        <td>Toll gates at Ferleiten (north, nearest to you) and Heiligenblut (south). Day ticket allows unlimited runs that day. €36.50 if you enter after 18:00. A second day within the same year costs €17.50. Car parking at Ferleiten is separate: €4 for 4 h, €10 for a day.</td>
+      </tr>
+      <tr>
+        <td><b>Gerlos Alpine Road</b><br><span class="de">Gerlos Alpenstraße</span></td>
+        <td class="num">≈ €14</td>
+        <td>Towards the Krimml Waterfalls and the Zillertal. Discounted if you show a Grossglockner day ticket from the same day.</td>
+      </tr>
+      <tr>
+        <td><b>Felbertauern road tunnel</b></td>
+        <td class="num">Separate toll</td>
+        <td>The route south to East Tyrol / Lienz. A combined "round trip" ticket covering Grossglockner and Felbertauern within 30 days costs €56.00.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>The Grossglockner "car" rate covers <b>passenger cars carrying up to 8 people excluding the driver</b> — your 9-seater qualifies. Buy the standard day ticket at the gate or online; the discounted advance tickets sold by motoring clubs exclude rental vehicles.</p>
+</section>
+
+<!-- ============ 4. SPEED ============ -->
+<section id="speed">
+  <div class="sec-head">
+    <div class="diamond"><span>4</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Geschwindigkeit</p>
+      <h2>Speed limits and how they are enforced</h2>
+    </div>
+  </div>
+  <p class="lede">Austria has one of the densest camera networks in Europe and one of the smallest tolerances. Foreign drivers are caught constantly and get the letter months later, forwarded by the rental company with an administration fee on top.</p>
+
+  <table>
+    <caption>Default limits for your van (under 3.5 t) unless a sign says otherwise</caption>
+    <thead><tr><th>Where</th><th class="num">Limit</th><th>How you know you're there</th></tr></thead>
+    <tbody>
+      <tr><td>Built-up area <span class="de">(Ortsgebiet)</span></td><td class="num">50 km/h</td><td>Starts at the white town-name sign, ends at the same sign with a red stripe. <b>There is no "50" sign.</b></td></tr>
+      <tr><td>Outside built-up areas</td><td class="num">100 km/h</td><td>Ordinary country roads, including the B311 to Zell am See</td></tr>
+      <tr><td>Expressway <span class="de">(Autostraße, "S")</span></td><td class="num">100 km/h</td><td>Blue sign with a car symbol</td></tr>
+      <tr><td>Motorway <span class="de">(Autobahn, "A")</span></td><td class="num">130 km/h</td><td>Blue sign with a motorway symbol</td></tr>
+      <tr><td>Motorway, <b>22:00–05:00</b>, on the <b>A10</b></td><td class="num">110 km/h</td><td><b>Barely signposted.</b> See the warning below</td></tr>
+      <tr><td>School and residential zones</td><td class="num">30 km/h</td><td>Signed as a zone; increasingly common in Vienna</td></tr>
+      <tr><td>Meeting zone <span class="de">(Begegnungszone)</span></td><td class="num">20 km/h</td><td>Blue sign; pedestrians may use the whole street</td></tr>
+      <tr><td>Residential street <span class="de">(Wohnstraße)</span></td><td class="num">Walking pace</td><td>Access only; children may play in the road</td></tr>
+    </tbody>
+  </table>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-sp130"/></svg><div class="rule-cap">Night limit on the A10</div></div>
+    <div class="rule-body">
+      <h4>The 110 km/h night rule catches almost every visitor</h4>
+      <p>Between <b>22:00 and 05:00</b>, the limit drops to 110 km/h for cars along the whole A10 Tauern motorway (and also the A12, A13 and A14 in Tyrol and Vorarlberg). It is a noise-protection rule dating from 1989, and it is famously under-signposted — a 200 km motorway carries only a couple of reminder signs, and the slip roads carry none.</p>
+      <p><b>Practical rule: if you are on the A10 after 22:00, drive 110.</b> The A1 between Vienna and Salzburg is not affected, so 130 still applies there.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 118" style="max-width:78px"><use href="#s-igl"/></svg><div class="rule-cap">Environmental limit</div></div>
+    <div class="rule-body">
+      <h4>"IG-L" limits are more expensive to break</h4>
+      <p>A speed limit with a small <b>IG-L</b> plate under it is an air-quality limit, not an ordinary traffic one. It carries its own, higher penalty scale. On overhead electronic gantries the limit can change with conditions, so read the sign rather than remembering the last one.</p>
+      <p>Salzburg has lifted several of these in recent years, but they still appear on parts of the A1 in Upper Austria, and permanently on the A12 in Tyrol. Treat any displayed limit as real.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 130 74" style="max-width:88px"><use href="#s-section"/></svg><div class="rule-cap">Average-speed camera</div></div>
+    <div class="rule-body">
+      <h4>Section control measures your average, not your moment</h4>
+      <p>Where you see this sign, cameras read your plate at both ends of a stretch and calculate your average speed. Braking for the camera achieves nothing. There are section-control stretches on motorways and in some tunnels, including on the approach to Vienna.</p>
+      <p><b>Tolerance:</b> Austrian cameras typically deduct about 3 km/h below 100 km/h, and about 3 % above it. On a 50 road you are photographed from roughly 54 km/h. There is no informal 10 % grace.</p>
+      <p>Radar detectors and devices that interfere with speed measurement are prohibited and can be confiscated.</p>
+    </div>
+  </div>
+
+  <h3>What speeding actually costs</h3>
+  <p>These are typical amounts for on-the-spot fines and postal penalty notices. The legal maximums are much higher and can be applied.</p>
+  <table>
+    <thead><tr><th>Over the limit by</th><th class="num">Typical fine</th><th>Extra consequences</th></tr></thead>
+    <tbody>
+      <tr><td>10–20 km/h</td><td class="num">€45–100</td><td>—</td></tr>
+      <tr><td>20–40 km/h</td><td class="num">€60–190</td><td>—</td></tr>
+      <tr><td>40–60 in town / 50–70 outside</td><td class="num">€300–5,000</td><td>Licence withdrawn for 1 month</td></tr>
+      <tr><td>Over 60 in town / over 70 outside</td><td class="num">€500–7,500</td><td>Licence withdrawn 3 months minimum; <b>the vehicle can be seized for two weeks — rental cars included</b></td></tr>
+      <tr><td>Over 80 in town / over 90 outside</td><td class="num">Highest band</td><td>Vehicle seizure; for a hire car, a lifetime ban on you driving that specific vehicle is recorded</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card alert">
+    <h4>How fines reach you as a visitor</h4>
+    <p>If the police stop you in person, they can issue an on-the-spot fine of up to €90 and take payment there and then. For a driver from outside the EU they can also require an immediate security deposit, and can hold the vehicle until it is paid. Card payment is normally accepted.</p>
+    <p>If a camera catches you, the notice goes to the registered keeper — the rental company. They pass your details on and typically charge you an administration fee of €25–50 <i>on top</i> of the fine. Do not ignore the letter that follows.</p>
+  </div>
+</section>
+
+<!-- ============ 5. PRIORITY ============ -->
+<section id="priority">
+  <div class="sec-head">
+    <div class="diamond"><span>5</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Vorrang</p>
+      <h2>Who goes first: the rules that will feel unfamiliar</h2>
+    </div>
+  </div>
+  <p class="lede">This is the biggest single difference from driving in Cairo. In Austria, right of way is decided by rules and signs, and everyone assumes you know them. Nobody negotiates with eye contact or a horn. If you have priority, other drivers expect you to take it — hesitating causes as many problems as pushing in.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-priority"/></svg><div class="rule-cap">Vorrangstraße<br>you have priority</div></div>
+    <div class="rule-body">
+      <h4>The yellow diamond means the road you are on has priority</h4>
+      <p>Keep going. Traffic joining from side roads must wait for you. The same sign with a black diagonal line through it means your priority has ended.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-yield"/></svg><div class="rule-cap">Vorrang geben<br>give way</div></div>
+    <div class="rule-body">
+      <h4>The upside-down triangle: give way, but you need not stop</h4>
+      <p>Slow down, look, and go when it is clear. You do not have to come to a standstill if the way is genuinely free.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-stop"/></svg><div class="rule-cap">Halt<br>full stop</div></div>
+    <div class="rule-body">
+      <h4>STOP means the wheels stop turning</h4>
+      <p>Come to a complete standstill at the line, every time, even at 6 a.m. on an empty village junction. Rolling through is a common camera and patrol target, and if you cut across someone's priority it goes on your record as well as costing you money.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-rightfirst"/></svg><div class="rule-cap">Red goes first,<br>you wait</div></div>
+    <div class="rule-body">
+      <h4>No signs at all? Then priority goes to the right</h4>
+      <p>At a junction with no signs and no markings — common in residential streets, villages and older parts of Vienna — <b>the vehicle coming from your right has priority.</b> This applies even if their road looks smaller than yours.</p>
+      <p>It catches visitors constantly. In a quiet side street, slow to a speed where you could stop, and look right at every gap between buildings. If a car appears on your right, it goes first.</p>
+      <p>A vehicle already on a road always has priority over one entering the road from a driveway, car park, petrol station or field track — that includes you pulling out of a hotel car park.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-roundabout"/></svg><div class="rule-cap">Kreisverkehr</div></div>
+    <div class="rule-body">
+      <h4>Roundabouts: look for the triangle</h4>
+      <p>Almost every Austrian roundabout is signed with the blue circular-arrows sign <b>plus a give-way triangle</b>. That combination means traffic already going round has priority — the normal European arrangement, and what you should expect.</p>
+      <p>If the give-way triangle is absent, the ordinary priority-to-the-right rule applies inside the roundabout, which means traffic entering has priority. This is rare, but it exists. <b>Read the sign as you approach.</b></p>
+      <p>Indicate right as you leave, not as you enter. Long vehicles like yours should take a single lane and hold it rather than cutting across.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-crossing"/></svg><div class="rule-cap">Schutzweg</div></div>
+    <div class="rule-body">
+      <h4>Zebra crossings: stop as soon as intent is clear</h4>
+      <p>The obligation begins the moment it is <i>recognisable that a pedestrian wants to cross</i> — not when they have already stepped out. Austrians walk up to a crossing and step on, trusting that traffic will stop. They are legally entitled to.</p>
+      <p>Never overtake another vehicle that has stopped at a crossing. Never stop <i>on</i> a crossing when traffic backs up. The same applies at marked cycle crossings.</p>
+      <p>Obstructing a pedestrian costs €60–140. Actually endangering one is recorded against your driving record.</p>
+    </div>
+  </div>
+
+  <div class="card note">
+    <h4>Trams in Vienna — the rule nobody warns you about</h4>
+    <p>Vienna's trams share the street with cars, and they change the rules around them:</p>
+    <ul>
+      <li><b>A tram stopped at a stop with no raised island: you must stop too</b>, behind the tram, and wait while passengers get on and off. Driving past is illegal and dangerous.</li>
+      <li>Where there is a raised island, you may pass slowly and carefully.</li>
+      <li>Overtake a moving tram <b>on the right</b>, unless there is no room, in which case wait.</li>
+      <li>Never stop on tram rails, and never queue across them.</li>
+      <li>A tram turning across your path at a green light has its own signals; watch for the sign warning that trams turn on amber or red.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>Three more habits Austrian drivers expect</h4>
+    <ul>
+      <li><b>Zip merge <span class="de">(Reißverschluss)</span>.</b> Where a lane ends, you are supposed to drive to the very end of it and then merge alternately, one for one. Merging early is not politeness here — it wastes road. And when you are in the through lane, let one car in.</li>
+      <li><b>Indicate every time</b>, before you begin the manoeuvre, including in roundabouts and when pulling out of a parking space. Failing to indicate is a €55–75 fine.</li>
+      <li><b>No right turn on red</b>, unless a small green-arrow plate specifically permits it. These exist but are rare. Red means stop, full stop.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 6. MOTORWAY ============ -->
+<section id="motorway">
+  <div class="sec-head">
+    <div class="diamond"><span>6</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Autobahn</p>
+      <h2>Motorway conduct: the four-hour drive west</h2>
+    </div>
+  </div>
+  <p class="lede">The A1 and A10 are fast, busy and disciplined. Lane behaviour matters more here than raw speed, and one rule — the emergency corridor — is taken very seriously indeed.</p>
+
+  <div class="card alert" style="border-left-width:8px">
+    <h4>Rettungsgasse — the emergency corridor</h4>
+    <p>When traffic on a motorway or expressway <b>slows down or stops</b>, every driver must immediately open a corridor for emergency vehicles. You do this <b>before</b> any ambulance appears — not when you hear a siren. It is the single most visible marker of whether a driver knows Austria.</p>
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <p style="margin-bottom:6px"><b>Two lanes</b></p>
+        <svg viewBox="0 0 300 110" style="width:100%;height:auto;background:#1B1D1F;border-radius:4px">
+          <rect x="0" y="0" width="300" height="110" fill="#2A2D30"/>
+          <line x1="0" y1="55" x2="300" y2="55" stroke="#fff" stroke-width="2" stroke-dasharray="12 10" opacity=".5"/>
+          <line x1="0" y1="92" x2="300" y2="92" stroke="#fff" stroke-width="2" opacity=".4"/>
+          <g fill="#8B9096"><rect x="18" y="12" width="34" height="18" rx="3"/><rect x="76" y="12" width="34" height="18" rx="3"/><rect x="134" y="12" width="34" height="18" rx="3"/><rect x="192" y="12" width="34" height="18" rx="3"/></g>
+          <g fill="#8B9096"><rect x="18" y="68" width="34" height="18" rx="3"/><rect x="76" y="68" width="34" height="18" rx="3"/><rect x="134" y="68" width="34" height="18" rx="3"/><rect x="192" y="68" width="34" height="18" rx="3"/></g>
+          <rect x="0" y="36" width="300" height="26" fill="#C4161C" opacity=".85"/>
+          <text x="150" y="54" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="15" fill="#fff">CORRIDOR</text>
+          <text x="150" y="105" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="12" fill="#9BA1A7">hard shoulder — use it</text>
+        </svg>
+        <p style="font-size:15px;margin-top:8px">Left lane moves <b>as far left as possible</b>. Right lane moves <b>as far right as possible</b>, using the hard shoulder.</p>
+      </div>
+      <div>
+        <p style="margin-bottom:6px"><b>Three lanes</b></p>
+        <svg viewBox="0 0 300 110" style="width:100%;height:auto;background:#1B1D1F;border-radius:4px">
+          <rect x="0" y="0" width="300" height="110" fill="#2A2D30"/>
+          <line x1="0" y1="92" x2="300" y2="92" stroke="#fff" stroke-width="2" opacity=".4"/>
+          <g fill="#8B9096"><rect x="14" y="10" width="32" height="16" rx="3"/><rect x="70" y="10" width="32" height="16" rx="3"/><rect x="126" y="10" width="32" height="16" rx="3"/><rect x="182" y="10" width="32" height="16" rx="3"/></g>
+          <g fill="#8B9096"><rect x="14" y="54" width="32" height="16" rx="3"/><rect x="70" y="54" width="32" height="16" rx="3"/><rect x="126" y="54" width="32" height="16" rx="3"/><rect x="182" y="54" width="32" height="16" rx="3"/></g>
+          <g fill="#8B9096"><rect x="14" y="74" width="32" height="16" rx="3"/><rect x="70" y="74" width="32" height="16" rx="3"/><rect x="126" y="74" width="32" height="16" rx="3"/><rect x="182" y="74" width="32" height="16" rx="3"/></g>
+          <rect x="0" y="30" width="300" height="20" fill="#C4161C" opacity=".85"/>
+          <text x="150" y="45" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="14" fill="#fff">CORRIDOR</text>
+        </svg>
+        <p style="font-size:15px;margin-top:8px">The corridor forms between the <b>leftmost lane</b> and all the others. Left lane goes left; the middle and right lanes go right.</p>
+      </div>
+    </div>
+    <p style="margin-top:14px">Failing to form the corridor costs from about €60–125, and much more if an emergency vehicle is actually obstructed. <b>Driving <i>into</i> the corridor to get ahead of the queue is recorded on the driving record</b> and treated as a serious offence.</p>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-motorway"/></svg><div class="rule-cap">Autobahn</div></div>
+    <div class="rule-body">
+      <h4>Keep right, overtake left, never undertake</h4>
+      <p>The right-hand lane is the default lane. The left lanes are for overtaking, and you return to the right as soon as you have finished. Sitting in the middle lane on an empty motorway is a €55–75 fine here, not a style choice.</p>
+      <p><b>Passing on the right is prohibited.</b> The exception is when traffic is queuing in columns and lanes are moving at different speeds — then you simply stay in your lane. If someone is slow in the left lane, wait behind them; flashing and tailgating are themselves offences.</p>
+      <p><b>Following distance</b> is enforced by camera on some stretches. Two seconds minimum, and more in a loaded van. Closing to under 0.4 seconds gets recorded on your record; under 0.2 seconds costs you the licence.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-nopark"/></svg><div class="rule-cap">Hard shoulder</div></div>
+    <div class="rule-body">
+      <h4>The hard shoulder is for breakdowns only</h4>
+      <p>Not for a phone call, not for swapping drivers, not for a nappy change. Driving on, stopping on, or parking on the hard shoulder costs €75–140. Use a rest area <span class="de">(Rastplatz)</span> or a service station — they appear every 20–40 km on the A1 and A10, and with a baby you will want them anyway.</p>
+      <p>The only other time you may use it is when forming the emergency corridor.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-tunnel"/></svg><div class="rule-cap">Tunnel</div></div>
+    <div class="rule-body">
+      <h4>Tunnels: lights on, distance up, radio on</h4>
+      <p>The A10 south of Salzburg runs through a series of tunnels. Inside:</p>
+      <ul>
+        <li>Dipped headlights on — always, even in a well-lit tunnel.</li>
+        <li>Sunglasses off before you enter.</li>
+        <li>Keep a bigger gap than usual; many tunnels post a minimum distance.</li>
+        <li>Do not overtake, do not reverse, do not turn round.</li>
+        <li>If traffic stops inside a tunnel, switch off the engine and listen to the radio — tunnel control can broadcast instructions on the local frequency.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card note">
+    <h4>Planning the drive with a baby</h4>
+    <p>385 km sounds like four hours. With seven people and an infant, plan on five and a half. Two proper stops on the A1 — one around Amstetten or Sankt Valentin, one at Mondsee or Salzburg — break the journey sensibly and give you a food option that is not motorway food.</p>
+    <p>Leave Vienna before 07:00 or after 09:30 to miss the city's rush hour. Avoid arriving in the Salzburg area between 15:00 and 18:00 on a Friday or Saturday, when the A10 southbound backs up.</p>
+    <p><b>Expect roadworks on the A1.</b> Austrian motorway contraflow sections put two-way traffic on one carriageway, separated only by a line or low barrier, with the lanes narrowed. They are the most dangerous stretches on the route. Slow to the posted limit early, hold your lane, and do not overtake in them — a wide van in a narrowed lane leaves very little margin.</p>
+    <p><b>For traffic news in English, tune to FM4</b> (roughly 91–105 FM depending on where you are). It is a national station that broadcasts in English and carries traffic bulletins, which is more useful than a navigation app when a tunnel closes.</p>
+    <p><b>If you plan a stop in Salzburg city</b>, check the rules first. In July and August 2026 the city restricted through-traffic in the old town to locally registered cars, pushing visitors onto Park &amp; Ride sites at €7.50 a day including public transport for up to five people. That rule was scheduled to end on 31 August, but the city said it may be extended if it works — worth two minutes on the city website before you go.</p>
+  </div>
+</section>
+
+<!-- ============ 7. TOWNS & VIENNA ============ -->
+<section id="towns">
+  <div class="sec-head">
+    <div class="diamond"><span>7</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Ortsgebiet &amp; Kurzparkzone</p>
+      <h2>Towns, Vienna, and where to leave the van</h2>
+    </div>
+  </div>
+  <p class="lede">Vienna is not hard to drive in — traffic is calm and the signage is good. The difficulty is entirely about where you are allowed to stop, and a 9-seater makes that harder than it sounds.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 130 60" style="max-width:90px"><use href="#s-ortstafel"/></svg><div class="rule-cap">Ortstafel<br>50 begins here</div></div>
+    <div class="rule-body">
+      <h4>The town sign <i>is</i> the speed limit</h4>
+      <p>When you pass a white board with a place name on it, the limit becomes <b>50 km/h</b> immediately. No separate speed sign is posted. When you pass the same board with a red diagonal stripe, the limit returns to 100 km/h.</p>
+      <p>On the B311 between St. Johann and Zell am See you will pass through a string of villages. The limit yo-yos between 100 and 50 with no warning other than these boards, and villages are exactly where the mobile cameras sit.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 130 132" style="max-width:80px"><use href="#s-kurzpark"/></svg><div class="rule-cap">Kurzparkzone</div></div>
+    <div class="rule-body">
+      <h4>All of Vienna is a paid short-stay parking zone</h4>
+      <p>Since March 2022, <b>every one of Vienna's 23 districts</b> is a short-stay parking zone. It applies <b>Monday to Friday, 09:00–22:00</b>, with a maximum stay of <b>2 hours</b>. Outside those hours, and all day Saturday, Sunday and public holidays, street parking is free.</p>
+      <p><b>There are no signs inside the zone telling you that you are in it.</b> If you are parked on a Vienna street on a weekday, assume you must pay.</p>
+      <table>
+        <caption>Parking voucher prices, 2026</caption>
+        <thead><tr><th>Duration</th><th class="num">Price</th></tr></thead>
+        <tbody>
+          <tr><td>15 minutes (violet)</td><td class="num">Free</td></tr>
+          <tr><td>30 minutes</td><td class="num">€1.70</td></tr>
+          <tr><td>60 minutes</td><td class="num">€3.40</td></tr>
+          <tr><td>90 minutes</td><td class="num">€5.10</td></tr>
+          <tr><td>2 hours (maximum)</td><td class="num">€6.80</td></tr>
+        </tbody>
+      </table>
+      <p>There are <b>no parking meters</b> in Vienna. You either buy paper vouchers <span class="de">(Parkscheine)</span> from a newsagent, petrol station or underground-station ticket machine and fill them in by hand, or you pay through a phone app. Fill in the date and time in ink the moment you park and put the voucher face-up on the dashboard — an unfilled voucher counts as no voucher.</p>
+      <p>Watch for separate rules on main shopping streets, which are signposted and sometimes limit you to 90 minutes. Watch also for residents-only bays <span class="de">(Anrainerparkplätze)</span>, which are marked and apply 24 hours a day, weekends included. Those get towed.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-parkdisc"/></svg><div class="rule-cap">Parkscheibe<br>keep one in the van</div></div>
+    <div class="rule-body">
+      <h4>Outside Vienna, the rules change — you need a cardboard clock</h4>
+      <p>Vienna's paper-voucher system is a Vienna thing. In Zell am See, Kaprun, Saalfelden, St. Johann and most Austrian towns, a lot of short-stay parking is <b>free but time-limited</b>, and you prove your arrival time with a <b>blue parking disc</b> <span class="de">(Parkscheibe)</span> — a small card with a clock dial that you set and leave on the dashboard.</p>
+      <p>No disc counts exactly the same as no ticket. It is the single most common fine visitors pick up in Austrian towns, because nothing at the parking space tells you that you need one.</p>
+      <ul>
+        <li><b>Buy one on day one.</b> A euro or two at any petrol station, ÖAMTC office or supermarket. Buy two and keep a spare in the glovebox.</li>
+        <li><b>Set it to the next quarter hour, not the exact time.</b> Park at 12:01, set the disc to 12:15. That is the Austrian convention and it works in your favour.</li>
+        <li>The sign at the entrance to the zone tells you the maximum stay and the hours it applies. Read it — limits are commonly 90 minutes or 3 hours.</li>
+        <li>Where parking is paid rather than disc-controlled, there will be a machine. If you cannot see a machine but there is a time-limit sign, it is a disc zone.</li>
+      </ul>
+      <p>Typical fine is €21–36, but leaving the van somewhere that obstructs traffic can get it towed, which runs to around €300.</p>
+    </div>
+  </div>
+
+  <div class="card ok">
+    <h4>The honest advice about Vienna</h4>
+    <p>Do not try to keep a 9-seater in central Vienna. Two-hour limits, tight streets, and 1.90 m garage heights make it a daily problem, and the public transport is excellent.</p>
+    <p><b>Better plan:</b> use a Park &amp; Ride site at a U-Bahn terminus — Erdberg, Hütteldorf, Heiligenstadt, Siebenhirten — where a full day costs a few euros and the centre is 15–20 minutes away by metro. Or simply collect the van on the morning you leave for Zell am See and drop it back on the morning you fly home.</p>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-bus"/></svg><div class="rule-cap">Free, automatic,<br>ask at check-in</div></div>
+    <div class="rule-body">
+      <h4>Your hotel gives you free transport across the whole Salzburg region — ask for it</h4>
+      <p>Since May 2025, every overnight guest staying anywhere in the province of Salzburg receives a <b>Guest Mobility Ticket</b> <span class="de">(Gäste-Mobilitätsticket)</span>. It is free, funded by a small levy on the tourist tax, and it covers <b>all public transport in the province</b> — regional and town buses, the S-Bahn, regional and long-distance trains, and Salzburg Verkehr shuttles — for the entire length of your stay.</p>
+      <p>It arrives digitally at check-in as a wallet pass or PDF, and it covers <b>every member of the party</b>, including children. Under-6s do not need one at all. If your accommodation offers pre-check-in, you can have it before you arrive.</p>
+      <p>For a group of seven this is worth a lot. Zell am See, Kaprun, Saalfelden and the Krimml area are all connected by frequent buses, so on several days you can simply leave the van at the hotel — no parking discs, no garage heights, no reversing a 9-seater in a village square. <b>Ask for the ticket explicitly at check-in;</b> hosts do not always hand it over unprompted.</p>
+    </div>
+  </div>
+
+  <div class="card note">
+    <h4>Parking in Zell am See itself</h4>
+    <ul>
+      <li><b>The town centre is pedestrianised</b> and through traffic runs in a tunnel underneath it. Do not aim the van at the middle of town.</li>
+      <li><b>The central underground garage is expensive</b> — visitors report figures around €25 for half a day. Other central car parks generally cap you at 3 hours.</li>
+      <li><b>Free parking exists at the cable-car valley stations</b> — the areitXpress in Schüttdorf, the zellamseeXpress in Viehhofen, and the Schmittental base station — which are also where you would start most excursions anyway. Schmittenhöhe car parks are open 07:00–20:00 and you may not leave a vehicle there overnight.</li>
+      <li><b>Ask your accommodation first.</b> Most hotels and apartments in the region include a parking space, and that is by far the easiest answer for a week.</li>
+    </ul>
+  </div>
+
+  <h3>Other town signs that change your behaviour</h3>
+  <div class="grid3">
+    <div class="card" style="margin:0">
+      <svg class="sign sign-sm" viewBox="0 0 100 100" style="margin-bottom:8px"><use href="#s-wohn"/></svg>
+      <h4>Wohnstraße</h4>
+      <p style="font-size:15.5px">Residential street. Walking pace only, access traffic only, children may play in the roadway. Give way to everyone on foot.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <svg class="sign sign-sm" viewBox="0 0 100 100" style="margin-bottom:8px"><use href="#s-begegnung"/></svg>
+      <h4>Begegnungszone</h4>
+      <p style="font-size:15.5px">Shared street, 20 km/h. Pedestrians and cyclists may use the whole width. Mariahilfer Straße in Vienna is the best-known one.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <svg class="sign sign-sm" viewBox="0 0 130 60" style="margin-bottom:8px;width:78px"><use href="#s-oneway"/></svg>
+      <h4>Einbahn</h4>
+      <p style="font-size:15.5px">One-way street. Vienna's inner districts are full of them, and many allow cyclists to ride against the flow — look both ways.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>Cycle lanes and bus lanes</h4>
+    <p>Vienna has a dense cycle network, and cyclists have priority on marked crossings the same way pedestrians do. Before you open any door, look over your shoulder — including telling your passengers to do the same. Before turning right, check your right mirror <i>and</i> your blind spot; a van's rear pillar hides a whole bicycle.</p>
+    <p>Bus lanes are for buses and taxis. Cameras enforce them.</p>
+  </div>
+</section>
+
+<!-- ============ 8. MOUNTAINS ============ -->
+<section id="mountains">
+  <div class="sec-head">
+    <div class="diamond"><span>8</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Bergstraßen</p>
+      <h2>Mountain roads: the part you cannot practise at home</h2>
+    </div>
+  </div>
+  <p class="lede">Egypt has nothing quite like a sustained 12 % descent with 36 hairpins and a full van. The techniques below are the whole difference between an enjoyable day and a set of overheated brakes above a valley.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 92"><use href="#s-descent"/></svg><div class="rule-cap">Steep descent</div></div>
+    <div class="rule-body">
+      <h4>Go down in the same gear you would go up</h4>
+      <p>The one rule that matters. Long descents must be taken on the <b>engine</b>, not the brakes. Riding the brake pedal for ten kilometres heats the discs until the pedal goes soft and long — brake fade — and it happens without warning.</p>
+      <ul>
+        <li>If the van is automatic, use <b>manual or "S" mode</b> and hold a low gear (2 or 3). Most Vitos have paddles or a +/- gate. Learn where it is on flat ground on day one.</li>
+        <li>Aim for a speed you can hold <b>without touching the brakes at all</b>. If you need them constantly, you are one gear too high.</li>
+        <li>Brake firmly and briefly to shed speed for a corner, then release. Short strong applications, not long light ones.</li>
+        <li>If you smell hot brakes or the pedal feels long, <b>stop in the next lay-by and let them cool for 15–20 minutes.</b> Do not pour water on them.</li>
+      </ul>
+      <p>Going up, the opposite problem: a loaded van will lose speed on long climbs. Stay right, use the pull-off bays for faster traffic, and do not fight to hold 60 on a 10 % gradient.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-yield"/></svg><div class="rule-cap">Narrow road etiquette</div></div>
+    <div class="rule-body">
+      <h4>Uphill has priority; buses always have priority</h4>
+      <p>On a narrow mountain road where two vehicles cannot pass, <b>the vehicle going uphill has the right of way</b> — reversing downhill is safer than reversing uphill. Back up to the nearest wide spot and let them come.</p>
+      <p>Scheduled buses <span class="de">(Postbus)</span> have priority over everything on narrow mountain roads. If a yellow bus appears round a hairpin, make room without debate. The drivers know the road; you do not.</p>
+      <p>On hairpins, swing wide before the turn rather than cutting across the centre line. Your rear wheels track a much tighter line than your front ones — a van's back corner will find the rock face if you turn in early.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-chains"/></svg><div class="rule-cap">September weather</div></div>
+    <div class="rule-body">
+      <h4>Winter tyres are not required in September — but the mountain has its own weather</h4>
+      <p>Austria's winter tyre rule runs from <b>1 November to 15 April</b>, and only applies in actual wintry conditions. Your rental will be on summer tyres, which is correct and legal.</p>
+      <p>However, at 2,500 m the Grossglockner road can see snow, ice or thick fog in September while Zell am See is sunny at 18 °C. Before any high alpine day:</p>
+      <ul>
+        <li>Check the live webcams and road status on the operator's own site the morning you go.</li>
+        <li>Take warm layers for everyone, including the baby, even for a "quick drive up".</li>
+        <li>If a snow-chain sign is displayed, turn round. You will not have chains, and it is not a day for a van full of people.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card note">
+    <h4>Grossglockner High Alpine Road — practical timings for September</h4>
+    <ul>
+      <li><b>From 1 September the road is open 06:00–19:30</b>, with the last entry at 18:45. Outside those hours there is an official <b>night driving ban</b>, so do not plan a sunset descent.</li>
+      <li>Day ticket €46.50 per car; a second day in the same calendar year is €17.50 on presentation of the first ticket, which is linked to your plate.</li>
+      <li>The nearest gate to Zell am See is <b>Ferleiten</b>, about 30 minutes from Zell am See via Bruck and Fusch.</li>
+      <li>Allow <b>4–6 hours</b> for the round trip with stops. With a baby, treat it as a full day, not an afternoon.</li>
+      <li>Go early. Mornings have thinner traffic and much better visibility; cloud typically builds by mid-afternoon.</li>
+      <li>The day ticket lets you exit and re-enter, so a stop in the valley for lunch does not cost you again.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>Other things the mountains will throw at you</h4>
+    <ul>
+      <li><b>Cyclists and motorcyclists</b> in large numbers on every alpine pass. Give a full lane when overtaking, and expect motorcycles to appear fast in your mirrors.</li>
+      <li><b>Wildlife</b> at dawn and dusk in the valleys — deer especially. Where you see the leaping-deer warning triangle, slow down and be ready.</li>
+      <li><b>Falling rock</b> and single-lane sections with temporary lights after rain.</li>
+      <li><b>Tunnels without lighting</b> on smaller valley roads. Headlights on before you enter.</li>
+      <li><b>Altitude and small children.</b> The climb from 750 m to 2,500 m is fast. Ear pressure upsets babies; feeding or a dummy during the climb and descent helps.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 9. PASSENGERS ============ -->
+<section id="passengers">
+  <div class="sec-head">
+    <div class="diamond"><span>9</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Kindersicherung</p>
+      <h2>The baby, and six other passengers</h2>
+    </div>
+  </div>
+  <p class="lede">Austria takes child restraint seriously enough that breaking the rule is one of the few offences recorded permanently against a driver, not just fined.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-childseat"/></svg><div class="rule-cap">Under 14 and<br>under 1.35 m</div></div>
+    <div class="rule-body">
+      <h4>The legal rule</h4>
+      <p>Every child <b>under 14 years old who is shorter than 1.35 m</b> must travel in a restraint suited to their height and weight. Children over 1.35 m may use the ordinary adult belt. New seats must meet at least the <b>ECE R129 ("i-Size")</b> standard.</p>
+      <p>The driver is legally responsible for making sure every passenger under 14 is properly secured. Getting this wrong starts at around €70 and goes on the driving record; the legal maximum is far higher.</p>
+    </div>
+  </div>
+
+  <div class="card alert">
+    <h4>For your infant, specifically</h4>
+    <ul>
+      <li><b>Rear-facing, as long as possible.</b> An infant carrier or an extended rear-facing seat. This is not a legal fine point — it is the single biggest factor in infant crash survival.</li>
+      <li><b>Never in the front seat if the passenger airbag is active.</b> If for any reason the seat must go in front, the airbag must be switched off and confirmed off. On a Vito the switch is usually in the passenger-side end of the dashboard, visible when the door is open. Check the indicator light says OFF before every drive.</li>
+      <li><b>Reserve the child seat with the rental company in advance</b> and specify the baby's age and weight. Better still, bring your own seat if you can — you know it fits, and airlines carry them free. Rental seats are a lottery and sometimes arrive without the base or the instructions.</li>
+      <li><b>Fit it yourself and check it.</b> The seat should not move more than a couple of centimetres side to side at the belt path. Harness straps snug enough that you cannot pinch a fold of webbing.</li>
+      <li><b>No thick coats or snowsuits under the harness.</b> Padding compresses in a crash and leaves the straps loose. Dress the baby thinly and put a blanket over the top of the harness.</li>
+    </ul>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-belt"/></svg><div class="rule-cap">Every seat, every trip</div></div>
+    <div class="rule-body">
+      <h4>Seat belts: all seven of you, every time</h4>
+      <p>Every occupant of a seat fitted with a belt must wear it, on every journey, however short. Each adult is responsible for themselves; you are responsible for everyone under 14. The fine is <b>€100</b> per unbelted person.</p>
+      <p>In a 9-seater, the middle and rear rows feel casual and the belts are easy to forget. Make it a fixed ritual: nobody moves until the belts click. In a van the rear rows are also the ones with the least crash structure around them.</p>
+      <p>Never carry more people than there are belted seats. Nine seats means nine people, including you.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>Driving with a full van</h4>
+    <p>Six passengers generate a lot of conversation. You are the only person in the vehicle who has never driven in Austria before, and you are reading unfamiliar signs in a foreign language. Say so, once, at the start of the trip: <i>"When we get near a junction or a town sign, I need it quiet for a moment."</i> Ask one adult to be the navigator and to handle the phone, so you never touch it.</p>
+    <p>Plan a stop every two hours as a rule rather than as a reaction. A baby will force it anyway, and tired driving on an alpine descent is where things go wrong.</p>
+  </div>
+</section>
+
+<!-- ============ 10. INSTANT TROUBLE ============ -->
+<section id="serious">
+  <div class="sec-head">
+    <div class="diamond"><span>10</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Schwere Delikte</p>
+      <h2>The things that end a holiday</h2>
+    </div>
+  </div>
+  <p class="lede">Everything above costs money. These cost the licence, the van, or worse.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-alcohol"/></svg><div class="rule-cap">0.5 g/l max</div></div>
+    <div class="rule-body">
+      <h4>Alcohol</h4>
+      <p>The limit is <b>less than 0.5 g of alcohol per litre of blood</b> (0.05 %, or 0.25 mg/l breath). Police run roadside checks routinely and refusing the breath test is treated as failing it.</p>
+      <table>
+        <thead><tr><th>Blood alcohol</th><th class="num">Fine</th><th>Consequence</th></tr></thead>
+        <tbody>
+          <tr><td>0.5 – 0.79 ‰</td><td class="num">€300–3,700</td><td>Recorded against the driving record</td></tr>
+          <tr><td>0.8 – 1.19 ‰</td><td class="num">€800–3,700</td><td>Licence taken on the spot, 1 month minimum</td></tr>
+          <tr><td>1.2 – 1.59 ‰</td><td class="num">€1,200–4,400</td><td>4 months minimum, plus a retraining course</td></tr>
+          <tr><td>1.6 ‰ and above</td><td class="num">€1,600–5,900</td><td>6 months minimum, plus medical and psychological assessment</td></tr>
+        </tbody>
+      </table>
+      <p>After a crash above 0.8 ‰, comprehensive and legal-expenses cover falls away entirely, and the third-party insurer can reclaim up to <b>€11,000</b> from the driver.</p>
+      <p><b>The safe rule on this trip is zero.</b> Austria's culture around a glass of wine with lunch is relaxed; the enforcement is not, and the arithmetic of "one beer" is unreliable. The body clears roughly 0.1 ‰ an hour, so a late night can still catch you at breakfast.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-phone"/></svg><div class="rule-cap">Hands-free only</div></div>
+    <div class="rule-body">
+      <h4>Phones</h4>
+      <p>You may only use a phone while driving through a hands-free system. Holding it — including at a red light, including to read a message — is a <b>€50 on-the-spot fine</b>, rising to about €72 if it is reported rather than settled immediately.</p>
+      <p>Mount the phone in a cradle before you set off, enter the destination before you move, and hand the phone to a passenger for anything else.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 130 74" style="max-width:88px"><use href="#s-section"/></svg><div class="rule-cap">Leave it at home</div></div>
+    <div class="rule-body">
+      <h4>Dashcams are a legal problem in Austria</h4>
+      <p>Owning and mounting one is fine. <b>Recording continuously is not.</b> Austria's data protection authority treats a permanently running dashcam as unlawful surveillance of public space, because it captures the faces and number plates of uninvolved people.</p>
+      <p>Publishing such footage, or even handing it to the police to report someone, can itself be an offence and attract civil claims. Recording briefly and specifically because an incident is happening to you sits in a narrow permitted zone.</p>
+      <p>Simplest answer for a one-week holiday: don't run one.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>Two smaller ones worth knowing</h4>
+    <ul>
+      <li><b>The horn.</b> In Austria the horn is a warning device, not a communication device, and it is essentially never used in towns. Using it out of frustration marks you out immediately and there are streets where it is expressly prohibited. Flash the headlights instead if you genuinely need to warn someone.</li>
+      <li><b>Headlights by day</b> are not compulsory for cars, but running dipped beams makes a big van much more visible in valley shade and tunnel approaches. Leave the lights on "auto" and forget about it. Fog lights are for actual fog only.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 11. IF SOMETHING HAPPENS ============ -->
+<section id="emergency">
+  <div class="sec-head">
+    <div class="diamond"><span>11</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Im Notfall</p>
+      <h2>If something happens</h2>
+    </div>
+  </div>
+
+  <dl class="facts">
+    <div class="fact"><dt>All emergencies</dt><dd>112<small>Any phone, free, English spoken</small></dd></div>
+    <div class="fact"><dt>Ambulance</dt><dd>144<small>Rettung</small></dd></div>
+    <div class="fact"><dt>Police</dt><dd>133<small>Polizei</small></dd></div>
+    <div class="fact"><dt>Fire</dt><dd>122<small>Feuerwehr</small></dd></div>
+    <div class="fact"><dt>Mountain rescue</dt><dd>140<small>Bergrettung</small></dd></div>
+    <div class="fact"><dt>Breakdown</dt><dd>120 / 123<small>ÖAMTC / ARBÖ</small></dd></div>
+  </dl>
+  <p style="margin-top:14px">Save these before you fly. Also save your rental company's 24-hour assistance number from the contract, and note that on motorways the orange emergency phones every 2 km connect straight to the control centre and pinpoint your location automatically.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-kit"/></svg><div class="rule-cap">Breakdown</div></div>
+    <div class="rule-body">
+      <h4>If the van stops on a motorway</h4>
+      <ol style="padding-left:19px;margin:8px 0 0">
+        <li>Hazard lights on immediately, and steer as far onto the hard shoulder as you can — ideally beyond the white line.</li>
+        <li><b>Put your high-visibility vest on before opening the door.</b></li>
+        <li>Get every passenger out through the <b>right-hand</b> doors, in their own vests, and over the barrier onto the embankment. Nobody stays in the vehicle and nobody stands in front of it.</li>
+        <li>Walk back <b>behind</b> the barrier and place the warning triangle at least 100 m upstream on a motorway.</li>
+        <li>Call 120 or the rental company's assistance line. Give the motorway number, the direction of travel, and the nearest kilometre marker on the small blue posts at the roadside.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-firstaid"/></svg><div class="rule-cap">After a collision</div></div>
+    <div class="rule-body">
+      <h4>If there is a crash</h4>
+      <ul>
+        <li><b>You must stop.</b> Leaving the scene of any collision is a criminal matter.</li>
+        <li>Secure the scene: hazard lights, vests, triangle. Move people to safety before anything else.</li>
+        <li><b>If anyone is injured, you must give assistance and call 144 or 112.</b> Failing to help after a crash you caused costs the licence outright.</li>
+        <li>Call the police (133) whenever there are injuries, whenever the other party will not exchange details, and whenever you are unsure. If nobody is hurt and both sides exchange details fully, police attendance is not required — but with a rental car, get a police report anyway. Rental companies frequently demand one.</li>
+        <li>Exchange names, addresses, plate numbers, insurers and policy numbers. Fill in the European Accident Statement form from the glovebox — it is bilingual and both drivers sign the same sheet.</li>
+        <li>Photograph everything: both vehicles, both plates, the road, the signs, the skid marks, the position before anything is moved.</li>
+        <li>Then call the rental company. Do not agree to any private cash settlement.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card note">
+    <h4>If the police stop you</h4>
+    <p>Pull over promptly and safely, switch the engine off, stay in the vehicle, and keep your hands visible. Hand over your licence, IDP and the registration document when asked. Austrian officers are polite and procedural, and many speak English. There is nothing to negotiate and nothing to be nervous about — but arguing or delaying converts a small on-the-spot fine into a formal procedure with a larger one.</p>
+  </div>
+</section>
+
+<!-- ============ SIGN GLOSSARY ============ -->
+<section id="signs">
+  <div class="sec-head">
+    <div class="diamond"><span>12</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Verkehrszeichen</p>
+      <h2>The signs to know by sight</h2>
+    </div>
+  </div>
+  <p class="lede">Austrian signs follow the European pattern: red circles forbid, red triangles warn, blue squares inform, blue circles instruct. Learn these fifteen and you can read almost any road here.</p>
+
+  <div class="glossary">
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-sp50"/></svg><b>Höchstgeschwindigkeit</b><span>Maximum speed</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-yield"/></svg><b>Vorrang geben</b><span>Give way</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-stop"/></svg><b>Halt</b><span>Stop completely</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-priority"/></svg><b>Vorrangstraße</b><span>You have priority</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-roundabout"/></svg><b>Kreisverkehr</b><span>Roundabout</span></div>
+    <div class="gl"><svg viewBox="0 0 130 60"><use href="#s-ortstafel"/></svg><b>Ortstafel</b><span>Town begins &mdash; 50 km/h</span></div>
+    <div class="gl"><svg viewBox="0 0 130 60"><use href="#s-ortsende"/></svg><b>Ortsende</b><span>Town ends &mdash; 100 km/h</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-motorway"/></svg><b>Autobahn</b><span>Motorway, 130 km/h</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-express"/></svg><b>Autostraße</b><span>Expressway, 100 km/h</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-crossing"/></svg><b>Schutzweg</b><span>Pedestrian crossing</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-noentry"/></svg><b>Einfahrt verboten</b><span>No entry</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-nopark"/></svg><b>Parken verboten</b><span>No parking</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-tunnel"/></svg><b>Tunnel</b><span>Headlights on</span></div>
+    <div class="gl"><svg viewBox="0 0 100 92"><use href="#s-descent"/></svg><b>Gefälle</b><span>Steep descent, gear down</span></div>
+    <div class="gl"><svg viewBox="0 0 130 60"><use href="#s-crossbuck"/></svg><b>Andreaskreuz</b><span>Level crossing ahead</span></div>
+  </div>
+
+  <div class="card" style="margin-top:26px">
+    <h4>Words you will read on signs and paperwork</h4>
+    <div class="grid2">
+      <ul style="margin:0">
+        <li><b>Ausfahrt</b> — exit</li>
+        <li><b>Einfahrt</b> — entrance</li>
+        <li><b>Umleitung</b> — diversion</li>
+        <li><b>Baustelle</b> — roadworks</li>
+        <li><b>Stau</b> — traffic jam</li>
+        <li><b>Gesperrt</b> — closed</li>
+        <li><b>Anrainer frei</b> — residents excepted</li>
+      </ul>
+      <ul style="margin:0">
+        <li><b>Maut</b> — toll</li>
+        <li><b>Rastplatz</b> — rest area</li>
+        <li><b>Tankstelle</b> — petrol station</li>
+        <li><b>Parkhaus / Tiefgarage</b> — car park / underground car park</li>
+        <li><b>Werktags</b> — working days (Mon–Sat)</li>
+        <li><b>Ausgenommen</b> — except</li>
+        <li><b>Halten verboten</b> — no stopping at all</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHECKLIST ============ -->
+<section id="checklist">
+  <div class="sec-head">
+    <div class="diamond"><span>13</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Checkliste</p>
+      <h2>Two checklists</h2>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>Before you fly</h4>
+      <ul class="check">
+        <li>International Driving Permit obtained in Egypt</li>
+        <li>Driving licence valid for the whole trip</li>
+        <li>Child seat booked with the rental company, or your own packed</li>
+        <li>Any second driver named on the booking</li>
+        <li>Rental booking confirms a vehicle under 3.5 t</li>
+        <li>Emergency numbers saved in your phone</li>
+        <li>Offline maps of Salzburg province downloaded</li>
+        <li>Phone cradle packed</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Before you drive out of the rental car park</h4>
+      <ul class="check">
+        <li>Vignette confirmed on the plate</li>
+        <li>Vehicle height written down and taped to the dashboard</li>
+        <li>Warning triangle, first-aid kit and vests found and counted</li>
+        <li>Fuel type confirmed</li>
+        <li>Child seat fitted and pulled hard to test</li>
+        <li>Passenger airbag status checked</li>
+        <li>Mirrors set, reversing camera tested, one practice reverse done</li>
+        <li>Existing damage photographed, including the roof</li>
+        <li>Manual gear selection located for mountain descents</li>
+        <li>Destination entered in the navigation before moving</li>
+        <li>Blue parking disc bought and left in the glovebox</li>
+        <li>Guest Mobility Ticket collected at hotel check-in</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card ok" style="margin-top:22px">
+    <h4>The five habits to carry the whole week</h4>
+    <ol style="padding-left:19px;margin:0">
+      <li>Drive the number on the sign, not the number you think you can get away with.</li>
+      <li>At an unsigned junction, look right first.</li>
+      <li>Someone waiting at a zebra crossing means you stop.</li>
+      <li>Traffic ahead slowing on a motorway means you move aside now.</li>
+      <li>Going downhill, drop a gear and leave the brakes alone.</li>
+    </ol>
+  </div>
+</section>
+
+</div><!-- /wrap -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <h4>About this briefing</h4>
+    <p>Prepared for a single trip: Vienna to Zell am See and the surrounding Salzburg region, one week in September 2026, in a 9-seat Mercedes Vito carrying seven people including an infant.</p>
+    <p>Rules, prices and penalties are as published in mid-2026 by ASFINAG (tolls and vignette), the City of Vienna (parking), Grossglockner Hochalpenstrassen AG (alpine road tolls), ÖAMTC (penalties and licence rules) and the Austrian traffic code. Fine amounts vary between provinces and the figures given are typical, not guaranteed — legal maximums are considerably higher. Austria's penalty catalogue is being standardised from 1 January 2027, so amounts will change after this trip.</p>
+    <p>Check anything time-sensitive before travelling: <a href="https://www.asfinag.at">asfinag.at</a> for tolls and traffic, <a href="https://www.grossglockner.at">grossglockner.at</a> for the alpine road's opening hours and webcams, and <a href="https://www.oeamtc.at">oeamtc.at</a> for rules and roadside assistance.</p>
+  </div>
+</footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

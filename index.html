@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القيادة في النمسا — من فيينا إلى تسيل أم زيه، سبتمبر ٢٠٢٦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* نفس ألوان لوحات الطرق النمساوية */
+  --red:      #C4161C;
+  --blue:     #0B3D74;
+  --yellow:   #F2B705;
+  --asphalt:  #1B1D1F;
+  --ink-2:    #55595E;
+  --ink-3:    #83888E;
+  --paper:    #E9EAEC;
+  --card:     #FFFFFF;
+  --line:     #C9CDD2;
+  --line-soft:#E1E4E7;
+  --green:    #1D7A4C;
+
+  --display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --body:    "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  --lat:     "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --mono:    "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --wrap: 940px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--asphalt);
+  font-family:var(--body); font-size:17.5px; line-height:1.85;
+}
+.wrap{max-width:var(--wrap); margin:0 auto; padding:0 22px}
+
+/* شظايا بالحروف اللاتينية داخل نص عربي: تُعزل حتى لا ينقلب ترتيبها */
+.lat{font-family:var(--lat); direction:ltr; unicode-bidi:isolate; font-weight:600}
+.num{font-family:var(--mono); direction:ltr; unicode-bidi:isolate; font-weight:500; font-size:.95em}
+
+/* ---------- اللوحات ---------- */
+.sign{width:100%; height:auto; display:block}
+.sign-sm{width:56px}
+svg{shape-rendering:geometricPrecision}
+
+/* ---------- الترويسة ---------- */
+.gantry{background:var(--asphalt); padding:34px 0 0}
+.gantry .wrap{padding-bottom:34px}
+.board{background:var(--blue); color:#fff; border:5px solid #fff; border-radius:8px; padding:20px 24px 18px}
+.board-top{
+  display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+  border-bottom:3px solid rgba(255,255,255,.45); padding-bottom:10px; margin-bottom:14px; flex-wrap:wrap;
+}
+.board-kicker{font-family:var(--display); font-weight:600; font-size:14.5px; opacity:.88}
+.board h1{font-family:var(--display); font-weight:700; font-size:clamp(28px,5.6vw,50px); line-height:1.25; margin:0}
+.board-route{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:14px}
+.shield{font-family:var(--lat); font-weight:700; font-size:20px; background:#fff; color:var(--blue); border-radius:5px; padding:2px 11px 1px}
+.arrow{font-size:26px; line-height:1; opacity:.9}
+.board-sub{font-family:var(--body); font-size:15px; margin-top:12px; opacity:.92}
+.gantry-legs{display:flex; height:26px}
+.gantry-legs div{flex:1; background:repeating-linear-gradient(90deg,#3a3d40 0 34px, transparent 34px 68px)}
+
+.strapline{background:var(--red); color:#fff}
+.strapline .wrap{padding-top:12px; padding-bottom:12px; font-family:var(--display); font-weight:600; font-size:16px; line-height:1.6}
+
+/* ---------- الأقسام ---------- */
+main{padding:0 0 60px}
+section{padding:44px 0 4px; border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+.sec-head{display:flex; align-items:flex-start; gap:16px; margin-bottom:6px}
+.diamond{
+  flex:0 0 auto; width:30px; height:30px; background:var(--yellow);
+  border:2px solid #fff; outline:1px solid var(--line);
+  transform:rotate(45deg); margin-top:10px;
+  display:flex; align-items:center; justify-content:center;
+}
+.diamond span{transform:rotate(-45deg); font-family:var(--mono); font-weight:600; font-size:12px; color:var(--asphalt)}
+.sec-titles{min-width:0}
+.eyebrow{font-family:var(--lat); font-weight:600; text-transform:uppercase; letter-spacing:.14em; font-size:13.5px; color:var(--red); margin:0 0 2px}
+h2{font-family:var(--display); font-weight:700; font-size:clamp(23px,4vw,33px); line-height:1.35; margin:0 0 6px}
+.lede{color:var(--ink-2); margin:0 0 22px; max-width:64ch}
+h3{font-family:var(--display); font-weight:600; font-size:20px; margin:30px 0 10px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+
+/* ---------- شريط اللوحات ---------- */
+.rule{display:grid; grid-template-columns:92px 1fr; gap:0 24px; padding:18px 0; border-top:1px solid var(--line-soft); align-items:start}
+.rule-sign{position:sticky; top:14px}
+.rule-cap{font-family:var(--body); font-size:12px; line-height:1.45; color:var(--ink-3); text-align:center; margin-top:7px}
+.rule-body>:last-child{margin-bottom:0}
+.rule h4{font-family:var(--display); font-weight:600; font-size:19px; line-height:1.5; margin:0 0 8px}
+.rule-body ul{margin:8px 0 12px; padding-inline-start:22px}
+.rule-body li{margin-bottom:6px}
+
+/* ---------- البطاقات ---------- */
+.card{background:var(--card); border:1px solid var(--line); border-radius:6px; padding:18px 20px; margin:16px 0}
+.card>:last-child{margin-bottom:0}
+.card h4{font-family:var(--display); font-weight:600; font-size:19px; line-height:1.5; margin:0 0 10px}
+.card ul,.card ol{padding-inline-start:22px}
+.alert{border-inline-start:6px solid var(--red)}
+.alert h4{color:var(--red)}
+.ok{border-inline-start:6px solid var(--green)}
+.ok h4{color:var(--green)}
+.note{border-inline-start:6px solid var(--blue)}
+.note h4{color:var(--blue)}
+
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+
+/* ---------- شريط الحقائق ---------- */
+.facts{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin:22px 0 6px}
+.fact{background:var(--card); padding:14px 16px}
+.fact dt{font-family:var(--display); font-weight:600; font-size:13px; color:var(--ink-3); margin-bottom:2px}
+.fact dd{margin:0; font-family:var(--mono); font-weight:600; font-size:19px; direction:ltr; unicode-bidi:isolate; text-align:start}
+.fact dd small{font-family:var(--body); font-weight:400; font-size:14.5px; color:var(--ink-2); display:block; direction:rtl}
+
+/* ---------- الجداول ---------- */
+table{width:100%; border-collapse:collapse; margin:14px 0 18px; background:var(--card); font-size:16.5px}
+caption{text-align:start; font-family:var(--display); font-weight:600; font-size:16px; padding-bottom:8px; line-height:1.5}
+th,td{border:1px solid var(--line); padding:10px 13px; text-align:start; vertical-align:top; line-height:1.65}
+thead th{background:var(--asphalt); color:#fff; font-family:var(--display); font-weight:600; font-size:15px; border-color:var(--asphalt)}
+td.n,th.n{font-family:var(--mono); font-size:15px; white-space:nowrap; direction:ltr; unicode-bidi:isolate; text-align:start}
+tbody tr:nth-child(even) td{background:#FAFBFB}
+
+/* ---------- لوحة البداية ---------- */
+.first{background:var(--card); border:2px solid var(--asphalt); border-radius:6px; padding:22px 24px; margin:30px 0 8px}
+.first h2{margin-bottom:14px}
+.first ol{margin:0; padding:0; list-style:none; counter-reset:f}
+.first li{counter-increment:f; padding:12px 50px 12px 0; position:relative; border-top:1px solid var(--line-soft)}
+.first li:first-child{border-top:none; padding-top:0}
+.first li::before{
+  content:counter(f,decimal-leading-zero); position:absolute; inset-inline-start:0; top:12px;
+  font-family:var(--mono); font-weight:600; font-size:14px; color:#fff;
+  background:var(--red); border-radius:3px; padding:2px 7px;
+}
+.first li:first-child::before{top:0}
+
+/* ---------- معجم اللوحات ---------- */
+.glossary{display:grid; grid-template-columns:repeat(4,1fr); gap:22px 16px; margin:20px 0 8px}
+.gl{text-align:center}
+.gl svg{width:82px; margin:0 auto}
+.gl b{display:block; font-family:var(--lat); font-weight:700; font-size:15px; margin-top:9px; line-height:1.2; direction:ltr}
+.gl span{display:block; font-size:14.5px; color:var(--ink-2); line-height:1.5; margin-top:3px}
+
+/* ---------- قوائم المراجعة ---------- */
+.check{list-style:none; margin:12px 0; padding:0}
+.check li{position:relative; padding:9px 34px 9px 0; border-bottom:1px solid var(--line-soft); line-height:1.6}
+.check li::before{content:""; position:absolute; inset-inline-start:0; top:14px; width:17px; height:17px; border:2px solid var(--asphalt); border-radius:3px; background:#fff}
+
+/* ---------- متفرقات ---------- */
+.kbd{font-family:var(--mono); font-size:.9em; background:#fff; border:1px solid var(--line); border-radius:3px; padding:1px 5px; direction:ltr; unicode-bidi:isolate}
+.de{color:var(--ink-2)}
+footer{background:var(--asphalt); color:#9BA1A7; padding:30px 0 40px; font-size:15px; line-height:1.8}
+footer a{color:#fff}
+footer h4{font-family:var(--display); font-weight:600; color:#fff; font-size:16px; margin:0 0 10px}
+
+@media (max-width:760px){
+  body{font-size:17px}
+  .rule{grid-template-columns:1fr; gap:0}
+  .rule-sign{position:static; width:78px; margin-bottom:10px}
+  .rule-cap{text-align:start}
+  .grid2,.grid3,.facts{grid-template-columns:1fr}
+  .glossary{grid-template-columns:repeat(2,1fr)}
+}
+
+@media print{
+  body{background:#fff; font-size:11.5pt}
+  .gantry,.strapline,footer,thead th{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  section{page-break-inside:auto; padding-top:20px}
+  .rule,.card,table,.gl{page-break-inside:avoid}
+  h2,h3{page-break-after:avoid}
+  .rule-sign{position:static}
+  a{text-decoration:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#1B1D1F">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32">
+  <meta name="apple-mobile-web-app-title" content="القيادة في النمسا">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- GIVE WAY / Vorrang geben -->
+    <symbol id="s-yield" viewBox="0 0 100 100">
+      <path d="M50 95 L3 13 H97 Z" fill="#C4161C"/>
+      <path d="M50 82 L15 21 H85 Z" fill="#fff"/>
+    </symbol>
+    <!-- STOP / Halt -->
+    <symbol id="s-stop" viewBox="0 0 100 100">
+      <path d="M30.5 4h39L96 30.5v39L69.5 96h-39L4 69.5v-39Z" fill="#C4161C"/>
+      <path d="M33 12h34L88 33v34L67 88H33L12 67V33Z" fill="none" stroke="#fff" stroke-width="3.5"/>
+      <text x="50" y="59" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="25" fill="#fff" letter-spacing="1">STOP</text>
+    </symbol>
+    <!-- PRIORITY ROAD / Vorrangstraße -->
+    <symbol id="s-priority" viewBox="0 0 100 100">
+      <path d="M50 3 97 50 50 97 3 50Z" fill="#fff"/>
+      <path d="M50 15 85 50 50 85 15 50Z" fill="#F2B705"/>
+    </symbol>
+    <!-- SPEED LIMITS -->
+    <!-- DIAGRAM: priority to the right at an unsigned junction -->
+    <symbol id="s-rightfirst" viewBox="0 0 100 100">
+      <rect x="0" y="0" width="100" height="100" fill="#E9EAEC"/>
+      <rect x="0" y="36" width="100" height="28" fill="#55595E"/>
+      <rect x="36" y="0" width="28" height="100" fill="#55595E"/>
+      <g stroke="#fff" stroke-width="2" stroke-dasharray="6 6" opacity=".7">
+        <line x1="0" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="100"/>
+      </g>
+      <rect x="36" y="36" width="28" height="28" fill="#55595E"/>
+      <!-- you, coming from below -->
+      <rect x="43" y="74" width="14" height="20" rx="3" fill="#0B3D74"/>
+      <path d="M50 68 l-6 8h12Z" fill="#0B3D74"/>
+      <!-- car from the right, has priority -->
+      <rect x="76" y="41" width="20" height="14" rx="3" fill="#C4161C"/>
+      <path d="M70 48 l8-6v12Z" fill="#C4161C"/>
+      <text x="14" y="26" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#C4161C">1</text>
+      <text x="80" y="86" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#0B3D74">2</text>
+    </symbol>
+    <symbol id="s-sp50" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#C4161C"/><circle cx="50" cy="50" r="36" fill="#fff"/>
+      <text x="50" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="44" fill="#1B1D1F">50</text>
+    </symbol>
+    <symbol id="s-sp130" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#C4161C"/><circle cx="50" cy="50" r="36" fill="#fff"/>
+      <text x="50" y="64" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="38" fill="#1B1D1F">130</text>
+    </symbol>
+    <!-- IG-L speed limit (limit + supplementary plate) -->
+    <symbol id="s-igl" viewBox="0 0 100 118">
+      <circle cx="50" cy="47" r="44" fill="#C4161C"/><circle cx="50" cy="47" r="34" fill="#fff"/>
+      <text x="50" y="60" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="35" fill="#1B1D1F">100</text>
+      <rect x="14" y="95" width="72" height="21" fill="#fff" stroke="#1B1D1F" stroke-width="3"/>
+      <text x="50" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="13" fill="#1B1D1F">IG-L</text>
+    </symbol>
+    <!-- MOTORWAY / Autobahn -->
+    <symbol id="s-motorway" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <path d="M22 88 L40 22 h20 l18 66 h-12 L34 30 h-1 L34 88Z" fill="#fff" opacity="0"/>
+      <path d="M27 88 L41 24 h5 l-8 64Z" fill="#fff"/>
+      <path d="M73 88 L59 24 h-5 l8 64Z" fill="#fff"/>
+      <rect x="47" y="34" width="6" height="12" fill="#fff"/>
+      <rect x="47" y="54" width="6" height="12" fill="#fff"/>
+      <rect x="47" y="74" width="6" height="12" fill="#fff"/>
+      <path d="M30 18 h40 v6 H30Z" fill="#fff"/>
+      <rect x="26" y="12" width="7" height="14" fill="#fff"/>
+      <rect x="67" y="12" width="7" height="14" fill="#fff"/>
+    </symbol>
+    <!-- EXPRESSWAY / Autostraße -->
+    <symbol id="s-express" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <path d="M20 62c0-4 3-16 6-20 2-3 5-4 24-4s22 1 24 4c3 4 6 16 6 20v16a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3v-4H35v4a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="#fff"/>
+      <path d="M30 60c1-6 3-12 5-14 2-2 6-2 15-2s13 0 15 2c2 2 4 8 5 14Z" fill="#0B3D74"/>
+      <circle cx="31" cy="68" r="4" fill="#0B3D74"/><circle cx="69" cy="68" r="4" fill="#0B3D74"/>
+    </symbol>
+    <!-- ORTSTAFEL / town begins -->
+    <symbol id="s-ortstafel" viewBox="0 0 130 60">
+      <rect x="2" y="2" width="126" height="56" fill="#fff" stroke="#1B1D1F" stroke-width="3"/>
+      <text x="65" y="39" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="23" fill="#1B1D1F">KAPRUN</text>
+    </symbol>
+    <!-- ORTSENDE / town ends -->
+    <symbol id="s-ortsende" viewBox="0 0 130 60">
+      <rect x="2" y="2" width="126" height="56" fill="#fff" stroke="#1B1D1F" stroke-width="3"/>
+      <text x="65" y="39" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="23" fill="#1B1D1F">KAPRUN</text>
+      <path d="M10 54 L120 6" stroke="#C4161C" stroke-width="6"/>
+    </symbol>
+    <!-- PEDESTRIAN CROSSING / Schutzweg -->
+    <symbol id="s-crossing" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <path d="M50 14 92 88 H8Z" fill="#fff"/>
+      <g fill="#1B1D1F">
+        <rect x="28" y="76" width="44" height="4"/><rect x="28" y="70" width="44" height="4"/>
+        <rect x="31" y="64" width="38" height="4"/><rect x="34" y="58" width="32" height="4"/>
+        <circle cx="53" cy="34" r="5"/>
+        <path d="M50 40h7l6 14-4 2-4-9v9l5 12h-5l-5-11-4 11h-5l6-16v-8Z"/>
+      </g>
+    </symbol>
+    <!-- ROUNDABOUT / Kreisverkehr -->
+    <symbol id="s-roundabout" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#0B3D74"/>
+      <g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="butt">
+        <path d="M50 22a28 28 0 0 1 24 14"/>
+        <path d="M74 64a28 28 0 0 1-48 0"/>
+        <path d="M26 36a28 28 0 0 1 8-9"/>
+      </g>
+      <path d="M79 30l6 14-15-2Z" fill="#fff"/>
+      <path d="M21 71l-6-14 15 2Z" fill="#fff"/>
+      <path d="M40 20l-8 10 12 5Z" fill="#fff"/>
+    </symbol>
+    <!-- ONE WAY / Einbahn -->
+    <symbol id="s-oneway" viewBox="0 0 130 60">
+      <rect x="2" y="2" width="126" height="56" fill="#0B3D74"/>
+      <path d="M24 30h62m0 0-16-13m16 13-16 13" stroke="#fff" stroke-width="7" fill="none"/>
+    </symbol>
+    <!-- NO ENTRY / Einfahrt verboten -->
+    <symbol id="s-noentry" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#C4161C"/>
+      <rect x="18" y="42" width="64" height="16" fill="#fff"/>
+    </symbol>
+    <!-- NO PARKING / Parken verboten -->
+    <symbol id="s-nopark" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#C4161C"/>
+      <circle cx="50" cy="50" r="38" fill="#0B3D74"/>
+      <path d="M23 71 L77 29" stroke="#C4161C" stroke-width="9"/>
+    </symbol>
+    <!-- KURZPARKZONE -->
+    <symbol id="s-kurzpark" viewBox="0 0 130 132">
+      <circle cx="65" cy="42" r="39" fill="#C4161C"/>
+      <circle cx="65" cy="42" r="31" fill="#0B3D74"/>
+      <path d="M43 62 L87 22" stroke="#C4161C" stroke-width="8"/>
+      <rect x="6" y="88" width="118" height="40" fill="#fff" stroke="#1B1D1F" stroke-width="3"/>
+      <text x="65" y="104" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="15" fill="#1B1D1F">KURZPARKZONE</text>
+      <text x="65" y="120" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="13" fill="#1B1D1F">MO–FR 9–22 · 2 Std</text>
+    </symbol>
+    <!-- TUNNEL -->
+    <symbol id="s-tunnel" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <path d="M20 84V52a30 30 0 0 1 60 0v32Z" fill="#fff"/>
+      <path d="M36 84V54a14 14 0 0 1 28 0v30Z" fill="#0B3D74"/>
+    </symbol>
+    <!-- SECTION CONTROL -->
+    <symbol id="s-section" viewBox="0 0 130 74">
+      <rect x="2" y="2" width="126" height="70" fill="#fff" stroke="#1B1D1F" stroke-width="3"/>
+      <g fill="#1B1D1F">
+        <rect x="30" y="18" width="46" height="26" rx="3"/>
+        <path d="M76 26l16-8v28l-16-8Z"/>
+        <rect x="38" y="12" width="14" height="7" rx="2"/>
+      </g>
+      <text x="65" y="63" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="14" fill="#1B1D1F">SECTION CONTROL</text>
+    </symbol>
+    <!-- STEEP DESCENT / Gefälle -->
+    <symbol id="s-descent" viewBox="0 0 100 92">
+      <path d="M50 4 97 86H3Z" fill="#C4161C"/>
+      <path d="M50 20 84 79H16Z" fill="#fff"/>
+      <path d="M26 70 L74 44" stroke="#1B1D1F" stroke-width="5"/>
+      <text x="50" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#1B1D1F">12%</text>
+    </symbol>
+    <!-- SNOW CHAINS / Schneekettenpflicht -->
+    <symbol id="s-chains" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#0B3D74"/>
+      <circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="9"/>
+      <circle cx="50" cy="50" r="13" fill="none" stroke="#fff" stroke-width="6"/>
+      <g stroke="#fff" stroke-width="4">
+        <path d="M50 20v-8M50 88v-8M20 50h-8M88 50h-8M29 29l-6-6M77 77l-6-6M71 29l6-6M23 77l6-6"/>
+      </g>
+    </symbol>
+    <!-- LEVEL CROSSING / Andreaskreuz -->
+    <symbol id="s-crossbuck" viewBox="0 0 130 60">
+      <path d="M8 8 L122 52 L118 60 L4 16Z" fill="#fff" stroke="#C4161C" stroke-width="3"/>
+      <path d="M122 8 L8 52 L12 60 L126 16Z" fill="#fff" stroke="#C4161C" stroke-width="3"/>
+    </symbol>
+    <!-- RESIDENTIAL STREET / Wohnstraße -->
+    <symbol id="s-wohn" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <path d="M14 40 26 26 38 40v22H14Z" fill="#fff"/>
+      <path d="M62 40 74 26 86 40v22H62Z" fill="#fff"/>
+      <g fill="#fff">
+        <circle cx="47" cy="40" r="5"/><path d="M43 47h8l4 13h-4l-1-6v22h-3V62h-2v14h-3V60l-1 6h-4Z"/>
+        <circle cx="58" cy="52" r="4"/><path d="M55 58h6l3 10h-3v14h-3V72h-1v10h-3V68h-2Z"/>
+      </g>
+      <rect x="14" y="84" width="72" height="4" fill="#fff"/>
+    </symbol>
+    <!-- MEETING ZONE / Begegnungszone -->
+    <symbol id="s-begegnung" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <g fill="#fff">
+        <circle cx="22" cy="26" r="6"/><path d="M17 34h10l5 16h-5l-2-7v22h-4V56h-2v9h-4V50l-2 7h-5Z"/>
+        <circle cx="50" cy="24" r="5"/><path d="M46 31h8l4 12-3 1-2-5v10l4 12h-4l-3-8-3 8h-4l4-14v-9l-2 6-3-1Z"/>
+        <path d="M62 74c0-3 2-11 4-14 1-2 3-2 16-2s15 0 16 2h-2v18h-6v-3H70v3h-6Z" transform="translate(-6,0) scale(.9) translate(0,6)"/>
+      </g>
+      <text x="50" y="90" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="15" fill="#fff">20</text>
+    </symbol>
+    <!-- HOSPITAL / first aid -->
+    <symbol id="s-firstaid" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <rect x="40" y="18" width="20" height="64" fill="#fff"/>
+      <rect x="18" y="40" width="64" height="20" fill="#fff"/>
+    </symbol>
+    <!-- VIGNETTE (stylised toll sticker) -->
+    <symbol id="s-vignette" viewBox="0 0 100 100">
+      <rect x="6" y="14" width="88" height="72" rx="5" fill="#C4161C"/>
+      <rect x="14" y="22" width="72" height="56" rx="3" fill="none" stroke="#fff" stroke-width="3"/>
+      <text x="50" y="52" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="26" fill="#fff">2026</text>
+      <text x="50" y="68" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="13" fill="#fff">VIGNETTE</text>
+    </symbol>
+    <!-- CHILD SEAT -->
+    <symbol id="s-childseat" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <path d="M26 82V44c0-12 8-22 22-22h10v14H50c-6 0-8 4-8 10v36Z" fill="#fff"/>
+      <path d="M42 62h34v14H42Z" fill="#fff"/>
+      <circle cx="62" cy="36" r="9" fill="#fff"/>
+    </symbol>
+    <!-- PHONE BAN -->
+    <symbol id="s-phone" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#C4161C"/>
+      <circle cx="50" cy="50" r="38" fill="#fff"/>
+      <rect x="38" y="24" width="24" height="52" rx="4" fill="#1B1D1F"/>
+      <rect x="42" y="30" width="16" height="34" fill="#fff"/>
+      <path d="M20 74 L80 26" stroke="#C4161C" stroke-width="9"/>
+    </symbol>
+    <!-- ALCOHOL BAN -->
+    <symbol id="s-alcohol" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#C4161C"/>
+      <circle cx="50" cy="50" r="38" fill="#fff"/>
+      <path d="M34 24h32l-13 24v22h9v6H38v-6h9V48Z" fill="#1B1D1F"/>
+      <path d="M20 74 L80 26" stroke="#C4161C" stroke-width="9"/>
+    </symbol>
+    <!-- SEAT BELT -->
+    <symbol id="s-belt" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <circle cx="42" cy="26" r="9" fill="#fff"/>
+      <path d="M30 40h20l6 46h-9l-5-30-4 30h-9Z" fill="#fff"/>
+      <path d="M26 38 L74 78 l-6 7 L20 45Z" fill="#fff"/>
+      <rect x="60" y="60" width="16" height="12" rx="2" fill="#fff"/>
+    </symbol>
+    <!-- WARNING TRIANGLE + VEST kit -->
+    <symbol id="s-kit" viewBox="0 0 100 100">
+      <path d="M50 12 94 88H6Z" fill="#C4161C"/>
+      <path d="M50 30 79 80H21Z" fill="#fff"/>
+      <rect x="46" y="44" width="8" height="20" fill="#C4161C"/>
+      <rect x="46" y="68" width="8" height="8" fill="#C4161C"/>
+    </symbol>
+    <!-- FUEL -->
+    <symbol id="s-fuel" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <path d="M24 84V24a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v60Z" fill="#fff"/>
+      <rect x="30" y="26" width="22" height="16" fill="#0B3D74"/>
+      <path d="M64 40h8a4 4 0 0 1 4 4v22a5 5 0 0 0 10 0V42l-8-10" fill="none" stroke="#fff" stroke-width="5"/>
+      <rect x="18" y="84" width="46" height="6" fill="#fff"/>
+    </symbol>
+    <!-- PARKING DISC / Parkscheibe -->
+    <symbol id="s-parkdisc" viewBox="0 0 100 100">
+      <rect x="6" y="10" width="88" height="80" rx="4" fill="#0B3D74"/>
+      <text x="50" y="26" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="12" fill="#fff">ANKUNFTSZEIT</text>
+      <circle cx="50" cy="57" r="26" fill="#fff"/>
+      <g stroke="#1B1D1F" stroke-width="2">
+        <line x1="50" y1="33" x2="50" y2="38"/><line x1="74" y1="57" x2="69" y2="57"/>
+        <line x1="50" y1="81" x2="50" y2="76"/><line x1="26" y1="57" x2="31" y2="57"/>
+      </g>
+      <text x="50" y="52" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#1B1D1F">12</text>
+      <path d="M50 57 L50 43 M50 57 L63 62" stroke="#C4161C" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      <circle cx="50" cy="57" r="3" fill="#C4161C"/>
+    </symbol>
+    <!-- PUBLIC TRANSPORT -->
+    <symbol id="s-bus" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="6" fill="#0B3D74"/>
+      <rect x="20" y="20" width="60" height="54" rx="7" fill="#fff"/>
+      <rect x="27" y="28" width="46" height="20" rx="2" fill="#0B3D74"/>
+      <circle cx="33" cy="60" r="5" fill="#0B3D74"/><circle cx="67" cy="60" r="5" fill="#0B3D74"/>
+      <rect x="24" y="74" width="10" height="10" rx="2" fill="#fff"/>
+      <rect x="66" y="74" width="10" height="10" rx="2" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+<!-- ============ الترويسة ============ -->
+<header class="gantry">
+  <div class="wrap">
+    <div class="board">
+      <div class="board-top">
+        <span class="board-kicker">دليل السائق · سبتمبر 2026</span>
+        <span class="board-kicker">مرسيدس <span class="lat">Vito</span> · 9 مقاعد · 7 أشخاص ورضيع</span>
+      </div>
+      <h1>القيادة في النمسا</h1>
+      <div class="board-route">
+        <span class="shield">A1</span><span class="arrow">←</span>
+        <span class="shield">A10</span><span class="arrow">←</span>
+        <span class="shield">B311</span>
+        <span style="font-family:var(--display);font-weight:600;font-size:20px;margin-inline-start:8px">فيينا ← تسيل أم زيه</span>
+      </div>
+      <div class="board-sub">حوالي <span class="num">385</span> كم · <span class="num">4</span> ساعات و<span class="num">15</span> دقيقة بدون توقف · احسبها <span class="num">5</span> ساعات ونصف مع وجود رضيع</div>
+    </div>
+  </div>
+  <div class="gantry-legs"><div></div></div>
+</header>
+
+<div class="strapline"><div class="wrap">النمسا تطبّق القانون بهدوء وبشكل آلي. نادرًا ما يوقفك أحد — المخالفة تصلك بالبريد بعد أسابيع.</div></div>
+
+<main>
+<div class="wrap">
+
+<!-- ============ اقرأ هذا أولًا ============ -->
+<div class="first">
+  <h2>إذا لم تقرأ شيئًا غير هذا، فاقرأ هذا</h2>
+  <ol>
+    <li><b>احمل رخصة القيادة الدولية مع رخصتك المصرية.</b> الرخصة المصرية وحدها غير كافية في النمسا، لأنها ليست مكتوبة بالألمانية ولا مقسّمة إلى الفئات الأوروبية <span class="lat">A–E</span>. استخرج الرخصة الدولية من مصر قبل السفر. بدونها قد يرفض مكتب التأجير تسليمك السيارة، وقد يُطعن في تغطيتك التأمينية بعد أي حادث.</li>
+    <li><b>تأكد أن السيارة تحمل ملصق رسوم الطرق السريعة <span class="lat">Vignette</span></b> مسجّلًا على رقم لوحتها قبل أن تخرج من موقف شركة التأجير. عادةً ما يكون موجودًا. إن لم يكن، فأول كاميرا تراك تكلّفك <span class="num">200</span> يورو.</li>
+    <li><b>الرضيع يجب أن يكون في كرسي أطفال موجّه للخلف، وليس أبدًا أمام وسادة هوائية عاملة.</b> هذه هي المخالفة الوحيدة التي تُسجَّل في السجل المروري للسائق ولا تكتفي بالغرامة.</li>
+    <li><b>عندما تتوقف الحركة على الطريق السريع، افتح ممر الطوارئ فورًا</b> — قبل أن ترى أو تسمع أي سيارة إسعاف. النمساويون يفعلونها تلقائيًا. انظر قسم <a href="#motorway">ممر الطوارئ</a>.</li>
+    <li><b>كاميرات السرعة تسمح بحوالي <span class="num">3</span> كم/س فقط.</b> لا يوجد هامش «عشرة في المئة» غير رسمي كما في بلاد أخرى. اضبط مثبّت السرعة على رقم اللوحة تمامًا.</li>
+    <li><b>قف لأي شخص واقف عند ممر المشاة.</b> المشاة هنا ينزلون إلى الطريق وهم واثقون أنك ستقف، ومن حقهم قانونًا أن يفعلوا ذلك.</li>
+  </ol>
+</div>
+
+<dl class="facts">
+  <div class="fact"><dt>اتجاه السير</dt><dd>اليمين<small>التجاوز من اليسار فقط</small></dd></div>
+  <div class="fact"><dt>حد الكحول</dt><dd>0.05 %<small>0.5 غرام لكل لتر دم</small></dd></div>
+  <div class="fact"><dt>الطوارئ</dt><dd>112<small>من أي هاتف، مجانًا</small></dd></div>
+</dl>
+
+<!-- ============ 1. الأوراق ============ -->
+<section id="documents">
+  <div class="sec-head">
+    <div class="diamond"><span>1</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Führerschein &amp; Papiere</p>
+      <h2>الأوراق: رتّبها قبل أن تركب الطائرة</h2>
+    </div>
+  </div>
+  <p class="lede">هذا هو الجزء الوحيد من الرحلة الذي لا يمكن إصلاحه بعد الوصول. كل شيء آخر يمكن شراؤه من محطة بنزين.</p>
+
+  <div class="card alert">
+    <h4>رخصتك المصرية تحتاج وثيقة مرافقة</h4>
+    <p>النمسا تعترف برخص القيادة المصرية. وبصفتك زائرًا (لا مقيمًا)، فرخصتك صالحة لمدة <b>12 شهرًا من تاريخ دخولك البلاد</b>، ما دمت قد بلغت 18 عامًا.</p>
+    <p><b>لكن</b> الرخصة الأجنبية لا تكون صالحة في النمسا إلا مصحوبة برخصة قيادة دولية أو ترجمة رسمية معتمدة، ما لم تكن مكتوبة بالألمانية أو مقسّمة إلى الفئات الأوروبية <span class="lat">A–E</span>. والرخصة المصرية ليست هذه ولا تلك. لذلك فالرخصة الدولية إلزامية عمليًا في حالتك.</p>
+    <p>استخرجها من مصر <b>قبل السفر</b> (من النادي الوطني المخوّل بإصدارها). لا يمكن إصدارها لك داخل النمسا — فالرخصة الدولية تُصدر فقط من الدولة التي أصدرت رخصتك الأصلية. وهي لا تصلح وحدها، فاحملها دائمًا مع الرخصة الأصلية.</p>
+  </div>
+
+  <h3>ما يجب أن يكون في السيارة كل يوم</h3>
+  <ul>
+    <li><b>رخصة القيادة المصرية الأصلية</b> — البطاقة نفسها، لا صورة منها على الهاتف.</li>
+    <li><b>رخصة القيادة الدولية</b> — محفوظة مع الرخصة الأصلية.</li>
+    <li><b>جواز السفر</b> (والتأشيرة أو تصريح الإقامة إن وُجد).</li>
+    <li><b>عقد الإيجار</b> ورخصة تسيير المركبة <span class="de">(<span class="lat">Zulassungsschein</span>)</span> — تضعها شركة التأجير في درج السيارة. تأكد من وجودها عند الاستلام.</li>
+    <li><b>أوراق التأمين</b> من شركة التأجير، ومعها استمارة تقرير الحادث.</li>
+  </ul>
+  <p>عدم حمل الرخصة أو رخصة التسيير عند إيقافك غرامة صغيرة (حوالي <span class="num">25–75</span> يورو)، لكن <i>الامتناع</i> عن تسليمها يكلّف أكثر بكثير. سلّمها بهدوء وانتهى الأمر.</p>
+
+  <div class="card note">
+    <h4>لو كان هناك سائق ثانٍ</h4>
+    <p>أي شخص آخر قد يقود يجب أن يكون مسجّلًا بالاسم في عقد الإيجار <b>وأن</b> يحمل رخصته الخاصة ورخصة دولية. وجود سائق غير مسجّل يُلغي تأمين السيارة بالكامل. ومع سبعة بالغين في الرحلة سيكون التبديل مغريًا في يوم طويل — لا تفعل، إلا إذا كانت الأوراق تغطيه.</p>
+  </div>
+</section>
+
+<!-- ============ 2. السيارة ============ -->
+<section id="van">
+  <div class="sec-head">
+    <div class="diamond"><span>2</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Das Fahrzeug</p>
+      <h2>السيارة: خمسة فحوص عند الاستلام</h2>
+    </div>
+  </div>
+  <p class="lede">سيارة بتسعة مقاعد ومحمّلة بالكامل ليست هي السيارة التي تقودها في بلدك. أطول وأعلى وأثقل، وتحتاج مسافة أطول للتوقف. عشر دقائق في الموقف توفّر عليك أسبوعًا من المفاجآت.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-express"/></svg><div class="rule-cap">راجع لوحة الأوزان</div></div>
+    <div class="rule-body">
+      <h4>تأكد أن وزنها أقل من 3.5 طن</h4>
+      <p>اقرأ <b>الوزن الإجمالي المسموح به</b> <span class="de">(<span class="lat">höchstzulässiges Gesamtgewicht</span>)</span> في رخصة التسيير. سيارة <span class="lat">Vito Tourer</span> عادةً بين <span class="num">3.0</span> و<span class="num">3.2</span> طن، أي ضمن فئة السيارات العادية.</p>
+      <p>لو تجاوزت <span class="num">3.5</span> طن يتغير كل شيء: نظام رسوم مختلف تمامًا (جهاز إلكتروني بدل الملصق)، وحدود سرعة أقل، وحد كحول أصرم. الأغلب أن هذا ليس وضعك — لكن تأكد، لأن هذا الدليل كله مبني على أنها أقل من <span class="num">3.5</span> طن.</p>
+      <p>فئة رخصتك مناسبة أيضًا: رخصة السيارات العادية تغطي مركبة حتى <span class="num">3.5</span> طن تحمل حتى 8 ركاب بالإضافة إلى السائق. تسعة مقاعد إجمالًا هي الحد تمامًا، وليست تجاوزًا له.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-tunnel"/></svg><div class="rule-cap">اعرف ارتفاع سيارتك</div></div>
+    <div class="rule-body">
+      <h4>اكتب الارتفاع على ورقة والصقها أمامك</h4>
+      <p>ارتفاع <span class="lat">Vito Tourer</span> حوالي <span class="num">1.90</span> متر حسب الطراز وقضبان السقف. كثير من المواقف تحت الأرض في فيينا حدّها <span class="num">1.90</span> أو <span class="num">2.00</span> متر، والحاجز عمود حديدي لا مجاملة فيه. وتلف السقف لا يغطيه معظم تأمينات الإيجار.</p>
+      <p>اعرف الرقم بدقة عند الاستلام، واكتبه على شريط لاصق على لوحة القيادة، واقرأ لوحة الارتفاع عند مدخل كل موقف قبل أن تدخل. في تسيل أم زيه وكابرون تكون مواقف الفنادق أضيق من مواقف المدن غالبًا.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-kit"/></svg><div class="rule-cap">معدات إلزامية قانونًا</div></div>
+    <div class="rule-body">
+      <h4>مثلث تحذير، حقيبة إسعافات أولية، سترة عاكسة</h4>
+      <p>الثلاثة يجب أن تكون داخل السيارة. سيارات الإيجار تأتي بها، لكن تحقّق بنفسك — أنت من ستدفع الغرامة.</p>
+      <p><b>احتفظ بالسترة داخل المقصورة لا في صندوق الأمتعة.</b> القاعدة أن تكون قادرًا على ارتدائها <i>قبل</i> أن تنزل. وإذا تعطّلت على طريق سريع خارج المدن، فارتداؤها إلزامي طوال وجودك خارج السيارة.</p>
+      <p>وأنتم سبعة، اشترِ ست سترات إضافية. سعر الواحدة حوالي <span class="num">3</span> يورو من أي محطة بنزين أو سوبرماركت. لو اضطررتم للنزول جميعًا على كتف الطريق عند الغروب ستشكر نفسك.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-fuel"/></svg><div class="rule-cap">الوقود و<span class="lat">AdBlue</span></div></div>
+    <div class="rule-body">
+      <h4>على الأرجح ديزل</h4>
+      <p>تأكد من نوع الوقود واكتبه — عادةً يكون مكتوبًا على غطاء الخزان. مضخات الديزل في النمسا سوداء، والبنزين خضراء. وضع البنزين في محرك ديزل يوم مكلف جدًا.</p>
+      <p>محركات الديزل الحديثة تستخدم أيضًا سائل <span class="lat">AdBlue</span>. في أسبوع واحد لن تحتاج غالبًا إلى إضافته، لكن إن ظهر تحذير فهو متوفر في محطات الطرق السريعة. تجاهله يمنع المحرك من الدوران لاحقًا.</p>
+      <p>محطات الطرق السريعة أغلى بوضوح من محطات المدن. التزوّد في تسيل أم زيه أو سانت يوهان بدل الوقوف على الـ<span class="lat">A10</span> يوفّر مبلغًا حقيقيًا مع خزان سعته <span class="num">70</span> لترًا.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-childseat"/></svg><div class="rule-cap">المقاعد والمرايا</div></div>
+    <div class="rule-body">
+      <h4>اضبط كل شيء قبل أن تتحرك من الموقف</h4>
+      <ul>
+        <li>ركّب كرسي الطفل واختبره وأنت واقف وغير مستعجل. حدّد مثبتات <span class="lat">ISOFIX</span> ونقطة الحزام العلوي مسبقًا.</li>
+        <li>اضبط المرآتين الجانبيتين على الطول الزائد — لهذه السيارة مؤخرة طويلة ومنطقة عمياء كبيرة على جهة الراكب.</li>
+        <li>تأكد من عمل كاميرا الرجوع، وجرّب الركن للخلف مرة في جزء فارغ من الموقف حتى تعتاد على حدود المؤخرة.</li>
+        <li>صوّر كل خدش موجود، والجنوط، والسقف، والمقصورة من الداخل. أرسل الصور لنفسك بالبريد ليكون عليها تاريخ.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card note">
+    <h4>تحميل سبعة أشخاص مع الحقائب</h4>
+    <p>ضع الحقائب الثقيلة في الأسفل وإلى الأمام، أي قبل المحور الخلفي. ولا تترك شيئًا غير مثبّت أعلى من مستوى الكتف داخل المقصورة — عند فرملة طارئة تتحول حقيبة صلبة خلف الصف الأخير إلى قذيفة.</p>
+    <p>السيارة المحمّلة بالكامل تحتاج أيضًا <b>مسافة فرملة أطول بوضوح</b> مما اعتدت عليه. أضف طول سيارة أو اثنتين إلى كل مسافة أمان، خصوصًا في النزول بالجبل.</p>
+  </div>
+</section>
+
+<!-- ============ 3. الرسوم ============ -->
+<section id="tolls">
+  <div class="sec-head">
+    <div class="diamond"><span>3</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Vignette &amp; Maut</p>
+      <h2>الرسوم: الملصق، والطرق التي تكلّف زيادة</h2>
+    </div>
+  </div>
+  <p class="lede">في النمسا نظامان منفصلان. ملصق واحد (أو ما يعادله رقميًا) يغطي شبكة الطرق السريعة كلها. ثم هناك عدد قليل من الطرق الجبلية تفرض رسومًا إضافية فوقه. رحلتك الأساسية تحتاج الأول، وبعض رحلاتك اليومية تحتاج الثاني.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-vignette"/></svg><div class="rule-cap">ملصق 2026<br>لونه أحمر ناري</div></div>
+    <div class="rule-body">
+      <h4>الملصق يغطي كل طريق سريع في البلاد</h4>
+      <p>أي مركبة حتى <span class="num">3.5</span> طن تحتاجه لاستخدام الطرق المرقّمة بحرف <b><span class="lat">A</span></b> (<span class="lat">Autobahn</span>) أو <b><span class="lat">S</span></b> (<span class="lat">Schnellstraße</span>). تحتاجه من المتر الأول. والكاميرات تفحص أرقام اللوحات آليًا عبر الشبكة كلها، وهي فعّالة جدًا.</p>
+      <p><b>سيارات الإيجار من الفروع النمساوية يكون لديها دائمًا تقريبًا ملصق رقمي مسجّل على رقم اللوحة.</b> اطلب من الموظف تأكيد ذلك، ولو أردت اليقين يمكنك فحص رقم اللوحة بنفسك على <span class="kbd">evidenz.asfinag.at</span>.</p>
+      <table>
+        <caption>أسعار ملصق السيارات لعام 2026 (حتى 3.5 طن)</caption>
+        <thead><tr><th>المدة</th><th class="n">السعر</th><th>ملاحظات</th></tr></thead>
+        <tbody>
+          <tr><td>يوم واحد</td><td class="n">€9.60</td><td>يسري فورًا</td></tr>
+          <tr><td>10 أيام</td><td class="n">€12.80</td><td>الخيار المناسب لرحلة أسبوع</td></tr>
+          <tr><td>شهران</td><td class="n">€32.00</td><td>انتبه لقاعدة الـ 18 يومًا أدناه</td></tr>
+          <tr><td>سنة</td><td class="n">€106.80</td><td>من 1 ديسمبر 2025 حتى 31 يناير 2027</td></tr>
+        </tbody>
+      </table>
+      <p>اشترِه من المتجر الرسمي <span class="kbd">shop.asfinag.at</span>، أو من محطة بنزين، أو من كشك الصحف <span class="de">(<span class="lat">Trafik</span>)</span>، أو من مكاتب <span class="lat">ÖAMTC</span> و<span class="lat">ARBÖ</span>. وتجاهل المواقع الوسيطة التي تضيف عمولة.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-noentry"/></svg><div class="rule-cap">200 يورو إذا ضُبطت</div></div>
+    <div class="rule-body">
+      <h4>فخّان يقعان فيهما الزوار</h4>
+      <ul>
+        <li><b>قاعدة الـ 18 يومًا.</b> إذا اشتريت الملصق الرقمي لشهرين أو لسنة <i>عبر الإنترنت كمستهلك فرد</i>، فقانون حماية المستهلك الأوروبي يمنحك مهلة انسحاب، ولا يصبح الملصق ساريًا إلا في اليوم الثامن عشر. أما ملصق اليوم الواحد وملصق الـ 10 أيام الرقميان فمستثنيان ويسريان فورًا — وكذلك أي ملصق تشتريه شخصيًا من محطة بنزين أو نادٍ للسيارات.</li>
+        <li><b>خطأ مطبعي في رقم اللوحة.</b> الملصق الرقمي مرتبط برقم اللوحة حرفًا بحرف. حرف واحد خاطئ يعني أنه غير موجود بالنسبة للكاميرات.</li>
+      </ul>
+      <p>القيادة بدون ملصق صالح تستدعي <b>رسمًا بديلًا قدره <span class="num">200</span> يورو</b> للسيارة (كان <span class="num">120</span> يورو حتى يناير 2026). ادفعه ينتهِ الأمر. أما تجاهل الخطاب فينقل القضية إلى السلطة الإدارية بغرامات من <b><span class="num">300</span> إلى <span class="num">3,000</span> يورو</b>.</p>
+    </div>
+  </div>
+
+  <div class="card ok">
+    <h4>خبر جيد لرحلتك الأساسية: لا رسوم أنفاق</h4>
+    <p>طريق <span class="lat">A10</span> يفرض رسمًا إضافيًا — لكن فقط على المقطع الواقع بين مخرجَي <b><span class="lat">Flachau</span></b> و<b><span class="lat">Rennweg</span></b>، حيث يقع نفقا <span class="lat">Tauern</span> و<span class="lat">Katschberg</span>. وهذا المقطع يقع جنوب النقطة التي ستخرج منها.</p>
+    <p>مسار فيينا ← تسيل أم زيه هو: <b><span class="lat">A1</span> غربًا حتى سالزبورغ ← <span class="lat">A10</span> جنوبًا ← اخرج عند <span class="lat">Bischofshofen / St. Johann im Pongau</span> ← <span class="lat">B311</span> عبر الوادي إلى تسيل أم زيه</b>. أنت تترك الـ<span class="lat">A10</span> قبل محطة الرسوم بمسافة. الملصق وحده يكفي.</p>
+  </div>
+
+  <h3>طرق حول تسيل أم زيه لها رسوم منفصلة</h3>
+  <table>
+    <caption>رسوم إضافية، أسعار 2026 لسيارة واحدة</caption>
+    <thead><tr><th>الطريق</th><th class="n">تذكرة اليوم</th><th>ما يستحق المعرفة</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>طريق غروسغلوكنر الجبلي</b><br><span class="de"><span class="lat">Großglockner Hochalpenstraße</span></span></td>
+        <td class="n">€46.50</td>
+        <td>بوابتان: <span class="lat">Ferleiten</span> شمالًا (الأقرب إليك) و<span class="lat">Heiligenblut</span> جنوبًا. تذكرة اليوم تتيح عددًا غير محدود من المرات في اليوم نفسه. وتصبح <span class="num">€36.50</span> إذا دخلت بعد الساعة <span class="num">18:00</span>. اليوم الثاني في السنة نفسها بـ<span class="num">€17.50</span>. موقف <span class="lat">Ferleiten</span> منفصل: <span class="num">€4</span> لأربع ساعات، <span class="num">€10</span> لليوم.</td>
+      </tr>
+      <tr>
+        <td><b>طريق غيرلوس الجبلي</b><br><span class="de"><span class="lat">Gerlos Alpenstraße</span></span></td>
+        <td class="n">حوالي €14</td>
+        <td>في اتجاه شلالات <span class="lat">Krimml</span> ووادي <span class="lat">Zillertal</span>. بخصم إذا أبرزت تذكرة غروسغلوكنر من اليوم نفسه.</td>
+      </tr>
+      <tr>
+        <td><b>نفق فيلبرتاورن</b><br><span class="de"><span class="lat">Felbertauernstraße</span></span></td>
+        <td class="n">رسم منفصل</td>
+        <td>الطريق جنوبًا نحو تيرول الشرقية ومدينة <span class="lat">Lienz</span>. هناك تذكرة «جولة» تجمع غروسغلوكنر وفيلبرتاورن خلال 30 يومًا بسعر <span class="num">€56.00</span>.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>تعريفة «سيارة» في غروسغلوكنر تشمل <b>سيارات الركوب التي تحمل حتى 8 أشخاص عدا السائق</b> — أي أن سيارتك ذات التسعة مقاعد تدخل ضمنها. اشترِ تذكرة اليوم العادية عند البوابة أو عبر الإنترنت؛ أما التذاكر المخفّضة التي تبيعها أندية السيارات مسبقًا فتستثني سيارات الإيجار.</p>
+</section>
+
+<!-- ============ 4. السرعة ============ -->
+<section id="speed">
+  <div class="sec-head">
+    <div class="diamond"><span>4</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Geschwindigkeit</p>
+      <h2>حدود السرعة وكيف تُطبَّق</h2>
+    </div>
+  </div>
+  <p class="lede">شبكة الكاميرات في النمسا من أكثف الشبكات في أوروبا، وهامش التسامح فيها من أضيق الهوامش. السائقون الأجانب يُضبطون باستمرار، ويصلهم الخطاب بعد شهور عن طريق شركة التأجير مع رسوم إدارية فوق الغرامة.</p>
+
+  <table>
+    <caption>الحدود الافتراضية لسيارتك (أقل من 3.5 طن) ما لم تنص لوحة على غير ذلك</caption>
+    <thead><tr><th>المكان</th><th class="n">الحد</th><th>كيف تعرف أنك هناك</th></tr></thead>
+    <tbody>
+      <tr><td>داخل المناطق العمرانية <span class="de">(<span class="lat">Ortsgebiet</span>)</span></td><td class="n">50 km/h</td><td>يبدأ عند اللوحة البيضاء التي تحمل اسم البلدة، وينتهي عند اللوحة نفسها مشطوبة بخط أحمر. <b>لا توجد لوحة مكتوب عليها «50».</b></td></tr>
+      <tr><td>خارج المناطق العمرانية</td><td class="n">100 km/h</td><td>الطرق الريفية العادية، ومنها <span class="lat">B311</span> إلى تسيل أم زيه</td></tr>
+      <tr><td>الطريق السريع <span class="de">(<span class="lat">Autostraße</span> «<span class="lat">S</span>»)</span></td><td class="n">100 km/h</td><td>لوحة زرقاء عليها رسم سيارة</td></tr>
+      <tr><td>الأوتوستراد <span class="de">(<span class="lat">Autobahn</span> «<span class="lat">A</span>»)</span></td><td class="n">130 km/h</td><td>لوحة زرقاء عليها رمز الطريق السريع</td></tr>
+      <tr><td>الأوتوستراد، <b>22:00–05:00</b>، على <b><span class="lat">A10</span></b></td><td class="n">110 km/h</td><td><b>اللوحات نادرة جدًا.</b> انظر التحذير أدناه</td></tr>
+      <tr><td>مناطق المدارس والسكن</td><td class="n">30 km/h</td><td>لوحة «منطقة»؛ منتشرة أكثر فأكثر في فيينا</td></tr>
+      <tr><td>منطقة مشتركة <span class="de">(<span class="lat">Begegnungszone</span>)</span></td><td class="n">20 km/h</td><td>لوحة زرقاء؛ للمشاة استخدام عرض الشارع كله</td></tr>
+      <tr><td>شارع سكني <span class="de">(<span class="lat">Wohnstraße</span>)</span></td><td class="n">سرعة المشي</td><td>للوصول فقط؛ قد يلعب الأطفال في الشارع</td></tr>
+    </tbody>
+  </table>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-sp130"/></svg><div class="rule-cap">الحد الليلي على <span class="lat">A10</span></div></div>
+    <div class="rule-body">
+      <h4>قاعدة الـ 110 ليلًا توقع كل زائر تقريبًا</h4>
+      <p>بين <b><span class="num">22:00</span> و<span class="num">05:00</span></b> ينخفض الحد إلى <span class="num">110</span> كم/س للسيارات على طول طريق <span class="lat">A10</span> بالكامل (وكذلك <span class="lat">A12</span> و<span class="lat">A13</span> و<span class="lat">A14</span> في تيرول وفورارلبرغ). القاعدة سببها الحد من الضجيج وتعود إلى عام 1989، وهي مشهورة بقلة لوحاتها — طريق طوله 200 كم لا يحمل سوى لوحتَي تذكير، ومداخله لا تحمل شيئًا.</p>
+      <p><b>القاعدة العملية: إذا كنت على <span class="lat">A10</span> بعد الساعة <span class="num">22:00</span>، فالتزم بـ<span class="num">110</span>.</b> أما <span class="lat">A1</span> بين فيينا وسالزبورغ فغير مشمولة، ويبقى الحد <span class="num">130</span>.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 118" style="max-width:78px"><use href="#s-igl"/></svg><div class="rule-cap">حد بيئي</div></div>
+    <div class="rule-body">
+      <h4>حدود «<span class="lat">IG-L</span>» أغلى إذا خالفتها</h4>
+      <p>لوحة سرعة تحتها لافتة صغيرة مكتوب عليها <b><span class="lat">IG-L</span></b> هي حد بيئي لجودة الهواء، لا حد مروري عادي، ولها سُلَّم عقوبات خاص أعلى. وعلى اللوحات الإلكترونية المعلّقة فوق الطريق قد يتغير الرقم حسب الظروف، فاقرأ اللوحة التي أمامك ولا تعتمد على التي قبلها.</p>
+      <p>ألغت سالزبورغ عددًا منها في السنوات الأخيرة، لكنها ما زالت موجودة على أجزاء من <span class="lat">A1</span> في النمسا العليا، وبشكل دائم على <span class="lat">A12</span> في تيرول. تعامل مع أي رقم معروض على أنه ملزم.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 130 74" style="max-width:88px"><use href="#s-section"/></svg><div class="rule-cap">كاميرا متوسط السرعة</div></div>
+    <div class="rule-body">
+      <h4>«<span class="lat">Section Control</span>» تقيس متوسطك لا لحظتك</h4>
+      <p>حيث ترى هذه اللوحة، تقرأ كاميرتان رقم لوحتك عند بداية المقطع ونهايته وتحسبان متوسط سرعتك. الفرملة أمام الكاميرا لا تفيد شيئًا. وهناك مقاطع كهذه على الطرق السريعة وداخل بعض الأنفاق، منها مقاطع على مشارف فيينا.</p>
+      <p><b>هامش التسامح:</b> الكاميرات النمساوية تخصم عادةً حوالي <span class="num">3</span> كم/س تحت سرعة <span class="num">100</span>، وحوالي <span class="num">3٪</span> فوقها. أي أنك على طريق حده <span class="num">50</span> تُصوَّر من حوالي <span class="num">54</span> كم/س. لا يوجد تسامح غير رسمي بنسبة عشرة في المئة.</p>
+      <p>أجهزة كشف الرادار والأجهزة التي تشوّش على قياس السرعة ممنوعة ويمكن مصادرتها.</p>
+    </div>
+  </div>
+
+  <h3>كم تكلّف مخالفة السرعة فعليًا</h3>
+  <p>هذه مبالغ نموذجية للغرامات الفورية والإخطارات البريدية. الحدود القصوى في القانون أعلى بكثير ويمكن تطبيقها.</p>
+  <table>
+    <thead><tr><th>تجاوز الحد بـ</th><th class="n">الغرامة المعتادة</th><th>عواقب إضافية</th></tr></thead>
+    <tbody>
+      <tr><td>10–20 كم/س</td><td class="n">€45–100</td><td>—</td></tr>
+      <tr><td>20–40 كم/س</td><td class="n">€60–190</td><td>—</td></tr>
+      <tr><td>40–60 داخل المدن / 50–70 خارجها</td><td class="n">€300–5,000</td><td>سحب الرخصة شهرًا</td></tr>
+      <tr><td>أكثر من 60 داخل المدن / 70 خارجها</td><td class="n">€500–7,500</td><td>سحب الرخصة 3 أشهر على الأقل، و<b>يمكن حجز السيارة أسبوعين — وسيارات الإيجار مشمولة</b></td></tr>
+      <tr><td>أكثر من 80 داخل المدن / 90 خارجها</td><td class="n">أعلى شريحة</td><td>حجز المركبة؛ وفي سيارة مؤجَّرة يُسجَّل عليك منع مدى الحياة من قيادة تلك المركبة تحديدًا</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card alert">
+    <h4>كيف تصلك المخالفة وأنت زائر</h4>
+    <p>إذا أوقفتك الشرطة شخصيًا، يمكنها فرض غرامة فورية حتى <span class="num">90</span> يورو وتحصيلها في الحال. ومع سائق من خارج الاتحاد الأوروبي يمكنها أيضًا طلب مبلغ تأمين فوري، واحتجاز المركبة حتى يُدفع. الدفع بالبطاقة مقبول عادةً.</p>
+    <p>وإذا ضبطتك كاميرا، يذهب الإخطار إلى المالك المسجَّل — أي شركة التأجير. فتمرّر بياناتك وتضيف عادةً رسمًا إداريًا بين <span class="num">25</span> و<span class="num">50</span> يورو <i>فوق</i> الغرامة. لا تتجاهل الخطاب الذي يصلك بعدها.</p>
+  </div>
+</section>
+
+<!-- ============ 5. الأولوية ============ -->
+<section id="priority">
+  <div class="sec-head">
+    <div class="diamond"><span>5</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Vorrang</p>
+      <h2>من يمر أولًا: القواعد التي ستبدو غريبة</h2>
+    </div>
+  </div>
+  <p class="lede">هذا أكبر فرق عن القيادة في مصر. في النمسا تُحسم أحقية المرور بقواعد ولوحات، والجميع يفترض أنك تعرفها. لا أحد يتفاوض بنظرة عين أو ضغطة كلاكس. وإذا كانت الأولوية لك فالآخرون يتوقعون أن تأخذها — التردد يسبّب مشاكل بقدر ما يسبّبها الاندفاع.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-priority"/></svg><div class="rule-cap"><span class="lat">Vorrangstraße</span><br>الأولوية لك</div></div>
+    <div class="rule-body">
+      <h4>المعيّن الأصفر يعني أن الطريق الذي تسير عليه له الأولوية</h4>
+      <p>واصل السير. القادمون من الطرق الفرعية عليهم الانتظار لك. ونفس اللوحة مشطوبة بخط أسود مائل تعني أن أولويتك انتهت.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-yield"/></svg><div class="rule-cap"><span class="lat">Vorrang geben</span><br>أعطِ الأولوية</div></div>
+    <div class="rule-body">
+      <h4>المثلث المقلوب: أعطِ الأولوية، لكن لست ملزمًا بالوقوف</h4>
+      <p>خفّف السرعة وانظر ثم امضِ عندما يخلو الطريق. لست مضطرًا للتوقف التام إذا كان الطريق خاليًا فعلًا.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-stop"/></svg><div class="rule-cap"><span class="lat">Halt</span><br>وقوف تام</div></div>
+    <div class="rule-body">
+      <h4><span class="lat">STOP</span> تعني أن العجلات تتوقف تمامًا</h4>
+      <p>قف وقوفًا كاملًا عند الخط، في كل مرة، حتى في السادسة صباحًا عند تقاطع قروي خالٍ. المرور البطيء دون توقف هدف شائع للكاميرات والدوريات، وإذا قطعت أولوية أحدهم فالأمر يُسجَّل في سجلك المروري إضافةً إلى الغرامة.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-rightfirst"/></svg><div class="rule-cap">الأحمر يمر أولًا،<br>وأنت تنتظر</div></div>
+    <div class="rule-body">
+      <h4>لا توجد لوحات إطلاقًا؟ إذن الأولوية للقادم من اليمين</h4>
+      <p>عند تقاطع بلا لوحات ولا علامات أرضية — وهذا شائع في الشوارع السكنية والقرى والأحياء القديمة في فيينا — <b>فالمركبة القادمة من جهة يمينك لها الأولوية.</b> وهذا ينطبق حتى لو بدا طريقها أصغر من طريقك.</p>
+      <p>هذه القاعدة توقع الزوار باستمرار. في شارع جانبي هادئ، خفّف إلى سرعة تستطيع عندها التوقف، وانظر يمينًا عند كل فتحة بين المباني. إذا ظهرت سيارة على يمينك فهي تمر أولًا.</p>
+      <p>والمركبة الموجودة أصلًا على الطريق لها دائمًا الأولوية على الخارج إليه من مدخل عمارة أو موقف أو محطة بنزين أو طريق زراعي — وهذا يشملك أنت وأنت تخرج من موقف الفندق.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-roundabout"/></svg><div class="rule-cap"><span class="lat">Kreisverkehr</span></div></div>
+    <div class="rule-body">
+      <h4>الدوّارات: ابحث عن المثلث</h4>
+      <p>كل دوّار نمساوي تقريبًا عليه اللوحة الزرقاء ذات الأسهم الدائرية <b>مع مثلث «أعطِ الأولوية»</b>. هذا المزيج يعني أن الأولوية لمن هو داخل الدوّار بالفعل — وهو الترتيب الأوروبي المعتاد وما ينبغي أن تتوقعه.</p>
+      <p>أما إذا غاب مثلث الأولوية، فتسري قاعدة «الأولوية لليمين» داخل الدوّار، أي أن الأولوية تصبح للداخل إليه. هذا نادر، لكنه موجود. <b>اقرأ اللوحة وأنت تقترب.</b></p>
+      <p>أشِر يمينًا عند الخروج لا عند الدخول. والمركبات الطويلة مثل سيارتك ينبغي أن تأخذ مسارًا واحدًا وتلتزم به بدل أن تقطع المسارات.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-crossing"/></svg><div class="rule-cap"><span class="lat">Schutzweg</span></div></div>
+    <div class="rule-body">
+      <h4>ممرات المشاة: قف بمجرد أن تتضح النية</h4>
+      <p>الالتزام يبدأ من اللحظة التي <i>يتبيّن فيها أن أحد المشاة يريد العبور</i> — لا عندما يكون قد نزل إلى الطريق فعلًا. النمساويون يمشون نحو الممر ويخطون عليه واثقين أن السير سيتوقف. ومن حقهم قانونًا.</p>
+      <p>لا تتجاوز أبدًا مركبة واقفة عند ممر مشاة. ولا تقف <i>فوق</i> الممر عندما يتكدّس السير. والقاعدة نفسها تنطبق على معابر الدراجات المخطّطة.</p>
+      <p>إعاقة أحد المشاة تكلّف <span class="num">€60–140</span>. أما تعريضه للخطر فعليًا فيُسجَّل في سجلك المروري.</p>
+    </div>
+  </div>
+
+  <div class="card note">
+    <h4>الترام في فيينا — القاعدة التي لا يحذّرك منها أحد</h4>
+    <p>ترام فيينا يشارك السيارات الشارع نفسه، ويغيّر القواعد من حوله:</p>
+    <ul>
+      <li><b>ترام واقف في محطة بلا رصيف مرتفع: عليك أنت أيضًا أن تقف</b> خلفه، وتنتظر حتى ينزل الركاب ويصعدوا. تجاوزه مخالف وخطر.</li>
+      <li>أما إذا كان هناك رصيف مرتفع للركاب، فيمكنك المرور ببطء وحذر.</li>
+      <li>تجاوز الترام المتحرك يكون <b>من جهة اليمين</b>، إلا إذا لم تكن هناك مساحة كافية فانتظر.</li>
+      <li>لا تقف أبدًا فوق قضبان الترام، ولا تصطف عبرها في الزحام.</li>
+      <li>الترام الذي ينعطف أمامك عند الإشارة الخضراء له إشاراته الخاصة؛ انتبه للوحة التي تنبّه إلى أن الترام ينعطف عند الأصفر أو الأحمر.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>ثلاث عادات أخرى يتوقعها منك السائق النمساوي</h4>
+    <ul>
+      <li><b>الاندماج بنظام السحّاب <span class="de">(<span class="lat">Reißverschluss</span>)</span>.</b> عندما ينتهي مسار، المفترض أن تسير إلى نهايته تمامًا ثم تندمج بالتناوب سيارة بسيارة. الاندماج المبكر ليس تهذيبًا هنا بل إهدار للطريق. وعندما تكون أنت في المسار المستمر، اسمح بدخول سيارة واحدة.</li>
+      <li><b>أشِر في كل مرة</b>، وقبل أن تبدأ المناورة، بما في ذلك داخل الدوّارات وعند الخروج من موقف. عدم الإشارة غرامته <span class="num">€55–75</span>.</li>
+      <li><b>لا انعطاف يمينًا عند الإشارة الحمراء</b>، إلا إذا سمحت بذلك لافتة صغيرة بسهم أخضر. هذه اللافتات موجودة لكنها نادرة. الأحمر يعني الوقوف، وانتهى.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 6. الطريق السريع ============ -->
+<section id="motorway">
+  <div class="sec-head">
+    <div class="diamond"><span>6</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Autobahn</p>
+      <h2>سلوك الطريق السريع: أربع ساعات غربًا</h2>
+    </div>
+  </div>
+  <p class="lede">طريقا <span class="lat">A1</span> و<span class="lat">A10</span> سريعان ومزدحمان ومنضبطان. سلوكك في المسارات هنا أهم من سرعتك المجردة، وهناك قاعدة واحدة — ممر الطوارئ — تُؤخذ على محمل الجد التام.</p>
+
+  <div class="card alert" style="border-inline-start-width:8px">
+    <h4>ممر الطوارئ — <span class="lat">Rettungsgasse</span></h4>
+    <p>عندما تتباطأ الحركة أو تتوقف على طريق سريع، على كل سائق أن يفتح فورًا ممرًا لمركبات الطوارئ. وتفعل ذلك <b>قبل</b> ظهور أي سيارة إسعاف — لا عندما تسمع صفارة. هذه هي أوضح علامة تفرّق بين سائق يعرف النمسا وسائق لا يعرفها.</p>
+    <div class="grid2" style="margin-top:14px">
+      <div>
+        <p style="margin-bottom:6px"><b>مساران</b></p>
+        <svg viewBox="0 0 300 110" style="width:100%;height:auto;background:#1B1D1F;border-radius:4px" dir="ltr">
+          <rect x="0" y="0" width="300" height="110" fill="#2A2D30"/>
+          <line x1="0" y1="55" x2="300" y2="55" stroke="#fff" stroke-width="2" stroke-dasharray="12 10" opacity=".5"/>
+          <line x1="0" y1="92" x2="300" y2="92" stroke="#fff" stroke-width="2" opacity=".4"/>
+          <g fill="#8B9096"><rect x="18" y="12" width="34" height="18" rx="3"/><rect x="76" y="12" width="34" height="18" rx="3"/><rect x="134" y="12" width="34" height="18" rx="3"/><rect x="192" y="12" width="34" height="18" rx="3"/></g>
+          <g fill="#8B9096"><rect x="18" y="68" width="34" height="18" rx="3"/><rect x="76" y="68" width="34" height="18" rx="3"/><rect x="134" y="68" width="34" height="18" rx="3"/><rect x="192" y="68" width="34" height="18" rx="3"/></g>
+          <rect x="0" y="36" width="300" height="26" fill="#C4161C" opacity=".85"/>
+          <text x="150" y="55" text-anchor="middle" font-family="IBM Plex Sans Arabic, Tahoma, sans-serif" font-weight="600" font-size="15" fill="#fff">ممر الطوارئ</text>
+          <text x="150" y="106" text-anchor="middle" font-family="IBM Plex Sans Arabic, Tahoma, sans-serif" font-size="12" fill="#9BA1A7">كتف الطريق — استخدمه</text>
+        </svg>
+        <p style="font-size:15.5px;margin-top:8px">المسار الأيسر ينزاح <b>أقصى اليسار</b>. والمسار الأيمن ينزاح <b>أقصى اليمين</b> مستخدمًا كتف الطريق.</p>
+      </div>
+      <div>
+        <p style="margin-bottom:6px"><b>ثلاثة مسارات</b></p>
+        <svg viewBox="0 0 300 110" style="width:100%;height:auto;background:#1B1D1F;border-radius:4px" dir="ltr">
+          <rect x="0" y="0" width="300" height="110" fill="#2A2D30"/>
+          <line x1="0" y1="92" x2="300" y2="92" stroke="#fff" stroke-width="2" opacity=".4"/>
+          <g fill="#8B9096"><rect x="14" y="10" width="32" height="16" rx="3"/><rect x="70" y="10" width="32" height="16" rx="3"/><rect x="126" y="10" width="32" height="16" rx="3"/><rect x="182" y="10" width="32" height="16" rx="3"/></g>
+          <g fill="#8B9096"><rect x="14" y="54" width="32" height="16" rx="3"/><rect x="70" y="54" width="32" height="16" rx="3"/><rect x="126" y="54" width="32" height="16" rx="3"/><rect x="182" y="54" width="32" height="16" rx="3"/></g>
+          <g fill="#8B9096"><rect x="14" y="74" width="32" height="16" rx="3"/><rect x="70" y="74" width="32" height="16" rx="3"/><rect x="126" y="74" width="32" height="16" rx="3"/><rect x="182" y="74" width="32" height="16" rx="3"/></g>
+          <rect x="0" y="30" width="300" height="20" fill="#C4161C" opacity=".85"/>
+          <text x="150" y="45" text-anchor="middle" font-family="IBM Plex Sans Arabic, Tahoma, sans-serif" font-weight="600" font-size="14" fill="#fff">ممر الطوارئ</text>
+        </svg>
+        <p style="font-size:15.5px;margin-top:8px">يتكوّن الممر بين <b>المسار الأيسر</b> وبقية المسارات. الأيسر ينزاح يسارًا، والأوسط والأيمن ينزاحان يمينًا.</p>
+      </div>
+    </div>
+    <p style="margin-top:14px">عدم فتح الممر يكلّف من حوالي <span class="num">€60</span> إلى <span class="num">€125</span>، وأكثر بكثير إذا أُعيقت مركبة طوارئ فعلًا. أما <b>القيادة <i>داخل</i> الممر</b> لتسبق الطابور فتُسجَّل في السجل المروري وتُعامَل كمخالفة جسيمة.</p>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-motorway"/></svg><div class="rule-cap"><span class="lat">Autobahn</span></div></div>
+    <div class="rule-body">
+      <h4>الزم اليمين، وتجاوز من اليسار، ولا تتجاوز من اليمين أبدًا</h4>
+      <p>المسار الأيمن هو المسار الافتراضي. والمسارات اليسرى للتجاوز فقط، وتعود إلى اليمين بمجرد أن تنتهي. البقاء في المسار الأوسط على طريق خالٍ غرامته <span class="num">€55–75</span> هنا، وليست مسألة ذوق.</p>
+      <p><b>التجاوز من اليمين ممنوع.</b> والاستثناء الوحيد حين يسير السير في صفوف متلاصقة بسرعات مختلفة — وعندها تلتزم أنت بمسارك ببساطة. وإذا كان أحدهم بطيئًا في المسار الأيسر فانتظر خلفه؛ فالإضاءة المتكررة والالتصاق بالمركبة مخالفتان في حد ذاتهما.</p>
+      <p><b>مسافة الأمان</b> تُراقَب بالكاميرا في بعض المقاطع. ثانيتان كحد أدنى، وأكثر في سيارة محمّلة. النزول تحت <span class="num">0.4</span> ثانية يُسجَّل في سجلك، وتحت <span class="num">0.2</span> ثانية يكلّفك الرخصة.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-nopark"/></svg><div class="rule-cap">كتف الطريق</div></div>
+    <div class="rule-body">
+      <h4>كتف الطريق للأعطال فقط</h4>
+      <p>ليس لمكالمة هاتفية، ولا لتبديل السائق، ولا لتغيير حفاض. القيادة عليه أو الوقوف أو الركن فيه تكلّف <span class="num">€75–140</span>. استخدم استراحة <span class="de">(<span class="lat">Rastplatz</span>)</span> أو محطة خدمات — وهي تتكرر كل <span class="num">20–40</span> كم على <span class="lat">A1</span> و<span class="lat">A10</span>، وستحتاجها على أي حال مع وجود رضيع.</p>
+      <p>الاستخدام المشروع الآخر الوحيد هو عند فتح ممر الطوارئ.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-tunnel"/></svg><div class="rule-cap">نفق</div></div>
+    <div class="rule-body">
+      <h4>الأنفاق: أنوار مضاءة، ومسافة أكبر، والراديو شغّال</h4>
+      <p>طريق <span class="lat">A10</span> جنوب سالزبورغ يمر بسلسلة أنفاق. بداخلها:</p>
+      <ul>
+        <li>الأنوار المنخفضة مضاءة دائمًا، حتى في نفق جيد الإضاءة.</li>
+        <li>انزع النظارة الشمسية قبل الدخول.</li>
+        <li>اترك مسافة أكبر من المعتاد؛ كثير من الأنفاق تحدّد مسافة دنيا.</li>
+        <li>ممنوع التجاوز، وممنوع الرجوع للخلف، وممنوع الالتفاف.</li>
+        <li>إذا توقف السير داخل نفق، أطفئ المحرك واستمع للراديو — غرفة التحكم تبث تعليمات على الموجة المحلية.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card note">
+    <h4>تخطيط الرحلة مع رضيع</h4>
+    <p><span class="num">385</span> كم تبدو أربع ساعات. مع سبعة أشخاص ورضيع، احسبها خمس ساعات ونصف. توقفان حقيقيان على <span class="lat">A1</span> — أحدهما حول <span class="lat">Amstetten</span> أو <span class="lat">Sankt Valentin</span>، والآخر عند <span class="lat">Mondsee</span> أو سالزبورغ — يقسّمان الرحلة بشكل معقول ويتيحان لكم أكلًا أفضل من أكل محطات الطرق.</p>
+    <p>اخرج من فيينا قبل <span class="num">07:00</span> أو بعد <span class="num">09:30</span> لتتفادى ذروة المدينة. وتجنّب الوصول إلى منطقة سالزبورغ بين <span class="num">15:00</span> و<span class="num">18:00</span> يومي الجمعة والسبت، حين يزدحم <span class="lat">A10</span> جنوبًا.</p>
+    <p><b>توقّع أعمال طرق على <span class="lat">A1</span>.</b> مقاطع الإصلاح في النمسا تنقل السير في الاتجاهين إلى طريق واحد، يفصل بينهما خط أو حاجز منخفض فقط، مع تضييق المسارات. وهي أخطر ما في الرحلة. خفّف مبكرًا إلى الحد المعروض، والتزم مسارك، ولا تتجاوز داخلها — فسيارة عريضة في مسار ضيق لا تترك هامشًا يُذكر.</p>
+    <p><b>لأخبار المرور بالإنجليزية، اضبط الراديو على <span class="lat">FM4</span></b> (بين <span class="num">91</span> و<span class="num">105</span> <span class="lat">FM</span> حسب موقعك). محطة وطنية تبث بالإنجليزية وتذيع نشرات مرورية، وهي أنفع من تطبيق الملاحة عند إغلاق نفق.</p>
+    <p><b>وإذا كنت تنوي التوقف في مدينة سالزبورغ</b>، فتحقّق من القواعد أولًا. في يوليو وأغسطس 2026 قصرت المدينة المرور العابر في البلدة القديمة على السيارات ذات اللوحات المحلية، ووجّهت الزوار إلى مواقف <span class="lat">Park &amp; Ride</span> بسعر <span class="num">€7.50</span> لليوم شاملة تذكرة مواصلات لخمسة أشخاص. كان مقررًا انتهاء القاعدة في 31 أغسطس، لكن المدينة قالت إنها قد تُمدَّد إذا نجحت — دقيقتان على موقع المدينة تكفيان.</p>
+  </div>
+</section>
+
+<!-- ============ 7. المدن والوقوف ============ -->
+<section id="towns">
+  <div class="sec-head">
+    <div class="diamond"><span>7</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Ortsgebiet &amp; Kurzparkzone</p>
+      <h2>المدن وفيينا وأين تترك السيارة</h2>
+    </div>
+  </div>
+  <p class="lede">القيادة في فيينا ليست صعبة — السير هادئ واللوحات واضحة. الصعوبة كلها في مكان الوقوف، وسيارة بتسعة مقاعد تجعل ذلك أصعب مما يبدو.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 130 60" style="max-width:90px"><use href="#s-ortstafel"/></svg><div class="rule-cap"><span class="lat">Ortstafel</span><br>هنا يبدأ حد 50</div></div>
+    <div class="rule-body">
+      <h4>لوحة اسم البلدة <i>هي</i> حد السرعة</h4>
+      <p>حين تتجاوز لوحة بيضاء مكتوبًا عليها اسم مكان، يصبح الحد <b><span class="num">50</span> كم/س</b> فورًا. ولا تُوضع لوحة سرعة منفصلة. وحين تتجاوز اللوحة نفسها مشطوبة بخط أحمر مائل، يعود الحد إلى <span class="num">100</span> كم/س.</p>
+      <p>على طريق <span class="lat">B311</span> بين سانت يوهان وتسيل أم زيه ستمر بسلسلة من القرى. والحد يتأرجح بين <span class="num">100</span> و<span class="num">50</span> بلا تنبيه غير هذه اللوحات، والقرى تحديدًا هي مكان الكاميرات المتنقلة.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 130 132" style="max-width:80px"><use href="#s-kurzpark"/></svg><div class="rule-cap"><span class="lat">Kurzparkzone</span></div></div>
+    <div class="rule-body">
+      <h4>فيينا كلها منطقة وقوف مدفوعة قصيرة المدة</h4>
+      <p>منذ مارس 2022، أصبحت <b>كل أحياء فيينا الثلاثة والعشرين</b> منطقة وقوف قصير المدة. تسري <b>من الاثنين إلى الجمعة، من <span class="num">09:00</span> إلى <span class="num">22:00</span></b>، بحد أقصى <b>ساعتان</b>. وخارج هذه الأوقات، وطوال السبت والأحد والعطلات الرسمية، الوقوف في الشارع مجاني.</p>
+      <p><b>ولا توجد لوحات داخل المنطقة تخبرك أنك بداخلها.</b> إذا كنت واقفًا في شارع بفيينا في يوم عمل، فافترض أن عليك الدفع.</p>
+      <table>
+        <caption>أسعار تذاكر الوقوف، 2026</caption>
+        <thead><tr><th>المدة</th><th class="n">السعر</th></tr></thead>
+        <tbody>
+          <tr><td>15 دقيقة (بنفسجية)</td><td class="n">مجانية</td></tr>
+          <tr><td>30 دقيقة</td><td class="n">€1.70</td></tr>
+          <tr><td>60 دقيقة</td><td class="n">€3.40</td></tr>
+          <tr><td>90 دقيقة</td><td class="n">€5.10</td></tr>
+          <tr><td>ساعتان (الحد الأقصى)</td><td class="n">€6.80</td></tr>
+        </tbody>
+      </table>
+      <p><b>لا توجد عدّادات وقوف في فيينا.</b> إما أن تشتري تذاكر ورقية <span class="de">(<span class="lat">Parkscheine</span>)</span> من كشك صحف أو محطة بنزين أو ماكينة في محطة المترو وتملأها بخط اليد، وإما أن تدفع عبر تطبيق. اكتب التاريخ والوقت بالحبر لحظة وقوفك وضع التذكرة ظاهرة على لوحة القيادة — فالتذكرة غير المملوءة تُعامَل كأنها غير موجودة.</p>
+      <p>وانتبه لقواعد مختلفة في الشوارع التجارية الرئيسية، وهي مُعلَّمة بلوحات وتحدّد أحيانًا 90 دقيقة فقط. وانتبه أيضًا لأماكن سكان الحي <span class="de">(<span class="lat">Anrainerparkplätze</span>)</span>، وهي مُعلَّمة وتسري 24 ساعة يوميًا بما فيها العطلات. هذه تُسحب منها السيارات بالونش.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-parkdisc"/></svg><div class="rule-cap"><span class="lat">Parkscheibe</span><br>احتفظ بواحد في السيارة</div></div>
+    <div class="rule-body">
+      <h4>خارج فيينا تتغير القواعد — ستحتاج قرصًا كرتونيًا بعقارب ساعة</h4>
+      <p>نظام التذاكر الورقية خاص بفيينا وحدها. أما في تسيل أم زيه وكابرون وزالفلدن وسانت يوهان ومعظم المدن النمساوية، فكثير من أماكن الوقوف قصير المدة <b>مجانية لكن محدودة بوقت</b>، وتُثبت وقت وصولك بـ<b>قرص الوقوف الأزرق</b> <span class="de">(<span class="lat">Parkscheibe</span>)</span> — بطاقة صغيرة بقرص ساعة تضبطها وتتركها على لوحة القيادة.</p>
+      <p>وغياب القرص يُعامَل تمامًا مثل غياب التذكرة. وهي أكثر مخالفة يلتقطها الزوار في المدن النمساوية، لأن لا شيء عند موقف السيارة يخبرك أنك تحتاجه.</p>
+      <ul>
+        <li><b>اشترِ واحدًا في أول يوم.</b> بيورو أو اثنين من أي محطة بنزين أو مكتب <span class="lat">ÖAMTC</span> أو سوبرماركت. اشترِ اثنين واترك واحدًا احتياطيًا في الدرج.</li>
+        <li><b>اضبطه على الربع ساعة التالي، لا على الوقت بالضبط.</b> وقفت <span class="num">12:01</span>؟ اضبط القرص على <span class="num">12:15</span>. هذا هو العرف النمساوي وهو في مصلحتك.</li>
+        <li>اللوحة عند مدخل المنطقة تخبرك بالمدة القصوى والساعات التي تسري فيها. اقرأها — الحدود الشائعة 90 دقيقة أو 3 ساعات.</li>
+        <li>حيث يكون الوقوف مدفوعًا لا بالقرص، ستجد ماكينة. وإذا لم ترَ ماكينة لكن هناك لوحة تحديد وقت، فهي منطقة قرص.</li>
+      </ul>
+      <p>الغرامة المعتادة بين <span class="num">€21</span> و<span class="num">€36</span>، لكن ترك السيارة في مكان يعيق السير قد يؤدي إلى سحبها بالونش بتكلفة تقارب <span class="num">€300</span>.</p>
+    </div>
+  </div>
+
+  <div class="card ok">
+    <h4>النصيحة الصريحة بخصوص فيينا</h4>
+    <p>لا تحاول الاحتفاظ بسيارة تسعة مقاعد داخل وسط فيينا. حد الساعتين، والشوارع الضيقة، ومواقف بارتفاع <span class="num">1.90</span> متر تجعلها مشكلة يومية، والمواصلات العامة ممتازة.</p>
+    <p><b>الخطة الأفضل:</b> استخدم موقف <span class="lat">Park &amp; Ride</span> عند إحدى محطات المترو الطرفية — <span class="lat">Erdberg</span> أو <span class="lat">Hütteldorf</span> أو <span class="lat">Heiligenstadt</span> أو <span class="lat">Siebenhirten</span> — حيث يكلّف اليوم بضعة يوروهات ويفصلك عن المركز 15 إلى 20 دقيقة بالمترو. أو ببساطة: استلم السيارة صباح يوم سفركم إلى تسيل أم زيه، وسلّمها صباح يوم عودتكم.</p>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-bus"/></svg><div class="rule-cap">مجانية وتلقائية،<br>اطلبها عند الوصول</div></div>
+    <div class="rule-body">
+      <h4>فندقك يمنحك مواصلات مجانية في إقليم سالزبورغ كله — اطلبها</h4>
+      <p>منذ مايو 2025، يحصل كل نزيل يبيت في أي مكان داخل إقليم سالزبورغ على <b>تذكرة تنقّل الضيوف</b> <span class="de">(<span class="lat">Gäste-Mobilitätsticket</span>)</span>. مجانية، ممولة من رسم بسيط على ضريبة المبيت، وتغطي <b>كل وسائل النقل العام في الإقليم</b> — الحافلات الإقليمية وحافلات المدن، وقطارات <span class="lat">S-Bahn</span>، والقطارات الإقليمية وبعيدة المدى، وخدمات النقل التابعة لهيئة مواصلات سالزبورغ — طوال مدة إقامتكم.</p>
+      <p>تصل إليك رقميًا عند تسجيل الوصول كبطاقة على الهاتف أو ملف <span class="lat">PDF</span>، وتغطي <b>كل أفراد المجموعة</b> بمن فيهم الأطفال. ومن هم دون السادسة لا يحتاجون تذكرة أصلًا. وإذا أتاح لكم مكان الإقامة تسجيل وصول مسبق، فيمكنكم الحصول عليها قبل أن تصلوا.</p>
+      <p>لمجموعة من سبعة أشخاص هذه قيمة حقيقية. تسيل أم زيه وكابرون وزالفلدن ومنطقة <span class="lat">Krimml</span> كلها متصلة بحافلات متكررة، فتستطيعون في أيام عدة أن تتركوا السيارة عند الفندق ببساطة — بلا أقراص وقوف، ولا ارتفاعات مواقف، ولا مناورة سيارة كبيرة في ميدان قرية. <b>اطلب التذكرة صراحةً عند تسجيل الوصول؛</b> فأصحاب الإقامة لا يقدّمونها دائمًا من تلقاء أنفسهم.</p>
+    </div>
+  </div>
+
+  <div class="card note">
+    <h4>الوقوف في تسيل أم زيه نفسها</h4>
+    <ul>
+      <li><b>وسط البلدة مخصص للمشاة</b> والسير العابر يمر في نفق تحتها. لا توجّه السيارة إلى قلب البلدة.</li>
+      <li><b>الجراج المركزي تحت الأرض غالٍ</b> — يذكر زوار أرقامًا حول <span class="num">€25</span> لنصف يوم. وبقية المواقف المركزية تحدّك عمومًا بثلاث ساعات.</li>
+      <li><b>يوجد وقوف مجاني عند محطات التلفريك السفلية</b> — <span class="lat">areitXpress</span> في <span class="lat">Schüttdorf</span>، و<span class="lat">zellamseeXpress</span> في <span class="lat">Viehhofen</span>، والمحطة السفلية في <span class="lat">Schmittental</span> — وهي أصلًا نقاط انطلاق معظم الرحلات. مواقف <span class="lat">Schmittenhöhe</span> مفتوحة من <span class="num">07:00</span> إلى <span class="num">20:00</span> ولا يُسمح بترك المركبة فيها ليلًا.</li>
+      <li><b>اسأل مكان إقامتكم أولًا.</b> معظم الفنادق والشقق في المنطقة توفّر موقفًا ضمن الحجز، وهذا أسهل حل لأسبوع كامل.</li>
+    </ul>
+  </div>
+
+  <h3>لوحات أخرى داخل المدن تغيّر سلوكك</h3>
+  <div class="grid3">
+    <div class="card" style="margin:0">
+      <svg class="sign sign-sm" viewBox="0 0 100 100" style="margin-bottom:8px"><use href="#s-wohn"/></svg>
+      <h4><span class="lat">Wohnstraße</span></h4>
+      <p style="font-size:15.5px">شارع سكني. سرعة المشي فقط، وللوصول فقط، وقد يلعب الأطفال في الطريق. الأولوية لكل من هو على قدميه.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <svg class="sign sign-sm" viewBox="0 0 100 100" style="margin-bottom:8px"><use href="#s-begegnung"/></svg>
+      <h4><span class="lat">Begegnungszone</span></h4>
+      <p style="font-size:15.5px">شارع مشترك بحد <span class="num">20</span> كم/س. للمشاة والدراجات استخدام عرضه كله. وأشهرها شارع <span class="lat">Mariahilfer Straße</span> في فيينا.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <svg class="sign sign-sm" viewBox="0 0 130 60" style="margin-bottom:8px;width:78px"><use href="#s-oneway"/></svg>
+      <h4><span class="lat">Einbahn</span></h4>
+      <p style="font-size:15.5px">شارع باتجاه واحد. أحياء فيينا الداخلية مليئة بها، وكثير منها يسمح للدراجات بالسير عكس الاتجاه — انظر في الجهتين.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>مسارات الدراجات ومسارات الحافلات</h4>
+    <p>في فيينا شبكة دراجات كثيفة، وللدراجات أولوية على المعابر المخطّطة تمامًا كالمشاة. قبل أن تفتح أي باب، انظر خلف كتفك — ونبّه ركابك أن يفعلوا الشيء نفسه. وقبل الانعطاف يمينًا، افحص المرآة اليمنى <i>والمنطقة العمياء</i>؛ فعمود السيارة الخلفي يخفي دراجة كاملة.</p>
+    <p>مسارات الحافلات للحافلات وسيارات الأجرة فقط، وتراقبها الكاميرات.</p>
+  </div>
+</section>
+
+<!-- ============ 8. الجبال ============ -->
+<section id="mountains">
+  <div class="sec-head">
+    <div class="diamond"><span>8</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Bergstraßen</p>
+      <h2>الطرق الجبلية: الجزء الذي لا يمكن التدرّب عليه في بلدك</h2>
+    </div>
+  </div>
+  <p class="lede">لا يوجد في مصر ما يشبه نزولًا متواصلًا بانحدار <span class="num">12٪</span> فيه ست وثلاثون منعطفًا حادًا وسيارة محمّلة بالكامل. الأساليب التالية هي الفرق كله بين يوم ممتع وفرامل محترقة فوق واد.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 92"><use href="#s-descent"/></svg><div class="rule-cap">منحدر شديد</div></div>
+    <div class="rule-body">
+      <h4>انزل بنفس الغيار الذي كنت ستصعد به</h4>
+      <p>هذه هي القاعدة الوحيدة التي تهم. النزولات الطويلة تُؤخذ بـ<b>المحرك</b> لا بالفرامل. الضغط المستمر على دواسة الفرامل عشرة كيلومترات يسخّن الأقراص حتى تصبح الدواسة طرية وطويلة — وهذا ما يسمى فقدان الفرملة، ويحدث بلا إنذار.</p>
+      <ul>
+        <li>إذا كان الجير أوتوماتيك، استخدم <b>الوضع اليدوي أو «<span class="lat">S</span>»</b> وابقَ على غيار منخفض (2 أو 3). معظم سيارات <span class="lat">Vito</span> فيها ذراعان خلف الدركسون أو مسار <span class="lat">+/−</span>. تعرّف على مكانه على أرض مستوية في اليوم الأول.</li>
+        <li>استهدف سرعة تستطيع الحفاظ عليها <b>دون لمس الفرامل إطلاقًا</b>. إذا احتجت إليها باستمرار فأنت على غيار أعلى مما ينبغي.</li>
+        <li>افرمل بقوة ولمدة قصيرة لتقليل السرعة قبل المنعطف، ثم ارفع قدمك. ضغطات قوية قصيرة، لا ضغط خفيف مستمر.</li>
+        <li>إذا شممت رائحة فرامل ساخنة أو أحسست بالدواسة طويلة، <b>قف في أول مكان آمن واتركها تبرد 15 إلى 20 دقيقة.</b> ولا تصبّ عليها ماءً.</li>
+      </ul>
+      <p>وفي الصعود المشكلة معكوسة: سيارة محمّلة ستفقد سرعتها في المرتفعات الطويلة. الزم اليمين، واستخدم الجيوب الجانبية للسماح بمرور الأسرع، ولا تكابر لتحافظ على <span class="num">60</span> كم/س على انحدار <span class="num">10٪</span>.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-yield"/></svg><div class="rule-cap">آداب الطرق الضيقة</div></div>
+    <div class="rule-body">
+      <h4>الصاعد له الأولوية، والحافلة لها الأولوية دائمًا</h4>
+      <p>على طريق جبلي ضيق لا يتسع لمركبتين، <b>الأولوية للمركبة الصاعدة</b> — لأن الرجوع للخلف نزولًا أأمن من الرجوع صعودًا. تراجع إلى أقرب اتساع ودعه يمر.</p>
+      <p>وحافلات النقل العام <span class="de">(<span class="lat">Postbus</span>)</span> لها الأولوية على كل شيء في الطرق الجبلية الضيقة. إذا ظهرت حافلة صفراء من وراء منعطف، أفسح لها بلا جدال. سائقها يعرف الطريق وأنت لا تعرفه.</p>
+      <p>في المنعطفات الحادة، اتّسع قبل الدوران بدل أن تقطع الخط الأوسط. عجلاتك الخلفية تسلك مسارًا أضيق بكثير من الأمامية — ومؤخرة سيارة كبيرة ستجد الصخر إذا انعطفت مبكرًا.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-chains"/></svg><div class="rule-cap">طقس سبتمبر</div></div>
+    <div class="rule-body">
+      <h4>إطارات الشتاء غير مطلوبة في سبتمبر — لكن للجبل طقسه الخاص</h4>
+      <p>قاعدة إطارات الشتاء في النمسا تسري من <b>1 نوفمبر إلى 15 أبريل</b>، وفي الظروف الشتوية الفعلية فقط. سيارتكم ستكون على إطارات صيفية، وهذا صحيح وقانوني.</p>
+      <p>لكن على ارتفاع <span class="num">2,500</span> متر قد يهطل الثلج أو يتكوّن الجليد أو يشتد الضباب على طريق غروسغلوكنر في سبتمبر بينما تسيل أم زيه مشمسة و<span class="num">18</span> درجة. قبل أي يوم في المرتفعات:</p>
+      <ul>
+        <li>افحص الكاميرات الحية وحالة الطريق على موقع المشغّل صباح اليوم نفسه.</li>
+        <li>خذ ملابس دافئة للجميع، ومنهم الرضيع، حتى لو كانت «طلعة سريعة».</li>
+        <li>إذا رأيت لوحة إلزام السلاسل، عُد أدراجك. لن تكون معكم سلاسل، وليس هذا يومًا مناسبًا لسيارة مليئة بالركاب.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card note">
+    <h4>طريق غروسغلوكنر — تفاصيل عملية لشهر سبتمبر</h4>
+    <ul>
+      <li><b>من 1 سبتمبر يفتح الطريق من <span class="num">06:00</span> إلى <span class="num">19:30</span></b>، وآخر دخول <span class="num">18:45</span>. وخارج هذه الأوقات هناك <b>حظر رسمي للقيادة الليلية</b>، فلا تخطط لنزول عند الغروب.</li>
+      <li>تذكرة اليوم <span class="num">€46.50</span> للسيارة؛ واليوم الثاني في السنة نفسها <span class="num">€17.50</span> عند إبراز التذكرة الأولى، وهي مرتبطة برقم لوحتك.</li>
+      <li>أقرب بوابة إلى تسيل أم زيه هي <b><span class="lat">Ferleiten</span></b>، على بعد نحو 30 دقيقة عبر <span class="lat">Bruck</span> و<span class="lat">Fusch</span>.</li>
+      <li>احسب <b>4 إلى 6 ساعات</b> للجولة كاملة مع التوقفات. ومع رضيع، اعتبرها يومًا كاملًا لا فترة بعد الظهر.</li>
+      <li>اذهب مبكرًا. الصباح أقل ازدحامًا ورؤيته أوضح بكثير، والغيوم تتراكم عادةً بعد الظهر.</li>
+      <li>تذكرة اليوم تسمح بالخروج والعودة، فالتوقف في الوادي للغداء لا يكلّفك مرة أخرى.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>أشياء أخرى سيرميها الجبل في طريقك</h4>
+    <ul>
+      <li><b>الدراجات الهوائية والنارية</b> بأعداد كبيرة على كل ممر جبلي. اترك مسارًا كاملًا عند التجاوز، وتوقّع ظهور دراجات نارية بسرعة في مرآتك.</li>
+      <li><b>الحيوانات البرية</b> عند الفجر والغروب في الوديان، والغزلان خصوصًا. حيث ترى مثلث التحذير برسم غزال، خفّف وكن مستعدًا.</li>
+      <li><b>سقوط الصخور</b> ومقاطع بمسار واحد وإشارات مؤقتة بعد المطر.</li>
+      <li><b>أنفاق غير مضاءة</b> على طرق الوديان الصغيرة. أضئ الأنوار قبل الدخول.</li>
+      <li><b>الارتفاع والأطفال الصغار.</b> الصعود من <span class="num">750</span> مترًا إلى <span class="num">2,500</span> متر سريع. وضغط الأذن يزعج الرضّع؛ الرضاعة أو اللهاية أثناء الصعود والنزول تساعد كثيرًا.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 9. الركاب ============ -->
+<section id="passengers">
+  <div class="sec-head">
+    <div class="diamond"><span>9</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Kindersicherung</p>
+      <h2>الرضيع، وستة ركاب آخرون</h2>
+    </div>
+  </div>
+  <p class="lede">النمسا تأخذ تأمين الأطفال على محمل الجد لدرجة أن مخالفته من المخالفات القليلة التي تُسجَّل بشكل دائم في سجل السائق، لا مجرد غرامة.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-childseat"/></svg><div class="rule-cap">دون 14 عامًا<br>وأقصر من 1.35 م</div></div>
+    <div class="rule-body">
+      <h4>القاعدة القانونية</h4>
+      <p>كل طفل <b>دون 14 عامًا وطوله أقل من <span class="num">1.35</span> متر</b> يجب أن يسافر في نظام تقييد مناسب لطوله ووزنه. ومن تجاوز <span class="num">1.35</span> متر يمكنه استخدام حزام الأمان العادي. والمقاعد الجديدة يجب أن تستوفي على الأقل معيار <b><span class="lat">ECE R129</span> («<span class="lat">i-Size</span>»)</b>.</p>
+      <p>والسائق هو المسؤول قانونًا عن تأمين كل راكب دون 14 عامًا. والخطأ هنا يبدأ من نحو <span class="num">70</span> يورو ويُسجَّل في السجل المروري، والحد الأقصى القانوني أعلى من ذلك بكثير.</p>
+    </div>
+  </div>
+
+  <div class="card alert">
+    <h4>بخصوص رضيعكم تحديدًا</h4>
+    <ul>
+      <li><b>موجّه للخلف، أطول فترة ممكنة.</b> حاملة رضيع أو مقعد ممتد موجّه للخلف. وهذه ليست تفصيلة قانونية — بل هي أكبر عامل منفرد في نجاة الرضّع من الحوادث.</li>
+      <li><b>لا يوضع أبدًا في المقعد الأمامي إذا كانت الوسادة الهوائية عاملة.</b> وإذا اضطر المقعد للأمام لأي سبب، فيجب إطفاء الوسادة والتأكد من إطفائها. في سيارة <span class="lat">Vito</span> يكون المفتاح عادةً في طرف لوحة القيادة من جهة الراكب، ويظهر عند فتح الباب. تحقق من أن اللمبة تقول <span class="lat">OFF</span> قبل كل رحلة.</li>
+      <li><b>احجز كرسي الطفل من شركة التأجير مسبقًا</b> وحدّد عمر الرضيع ووزنه. والأفضل من ذلك: خذ كرسيكم معكم إن أمكن — فأنت تعرف أنه مناسب، وشركات الطيران تنقله مجانًا. أما كراسي التأجير فحظّ، وقد تصل بلا قاعدة أو بلا تعليمات.</li>
+      <li><b>ركّبه بنفسك وافحصه.</b> يجب ألا يتحرك المقعد أكثر من سنتيمترين يمينًا ويسارًا عند مسار الحزام. وأحزمة الكتف مشدودة بحيث لا تستطيع أن تقرص ثنية من الشريط.</li>
+      <li><b>ممنوع المعاطف السميكة تحت الحزام.</b> الحشو ينضغط في الحادث فيترك الأحزمة مرتخية. ألبس الرضيع طبقة خفيفة وضع البطانية <i>فوق</i> الحزام.</li>
+    </ul>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-belt"/></svg><div class="rule-cap">كل مقعد، كل رحلة</div></div>
+    <div class="rule-body">
+      <h4>أحزمة الأمان: سبعتكم، في كل مرة</h4>
+      <p>كل راكب في مقعد مزوّد بحزام ملزم بارتدائه، في كل رحلة مهما قصرت. كل بالغ مسؤول عن نفسه، وأنت مسؤول عن كل من هو دون 14 عامًا. والغرامة <b><span class="num">100</span> يورو</b> عن كل شخص غير مربوط.</p>
+      <p>في سيارة بتسعة مقاعد يبدو الصفان الأوسط والخلفي مكانًا «غير رسمي» ويسهل نسيان الأحزمة فيهما. اجعلها طقسًا ثابتًا: لا أحد يتحرك حتى تُسمع الطقطقات. والصفوف الخلفية أيضًا هي الأقل حماية إنشائية عند الاصطدام.</p>
+      <p>ولا تحمل أبدًا عددًا أكبر من عدد المقاعد المزوّدة بأحزمة. تسعة مقاعد تعني تسعة أشخاص، وأنت منهم.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>القيادة بسيارة ممتلئة</h4>
+    <p>ستة ركاب يولّدون كلامًا كثيرًا. وأنت الشخص الوحيد في السيارة الذي لم يقد في النمسا من قبل، وتقرأ لوحات غير مألوفة بلغة أجنبية. قلها مرة واحدة في بداية الرحلة: <i>«لما نقرّب من تقاطع أو لوحة مدينة، محتاج هدوء لحظة.»</i> واطلب من أحد البالغين أن يكون الملّاح ويتولى الهاتف، حتى لا تلمسه أنت أبدًا.</p>
+    <p>واجعل التوقف كل ساعتين قاعدة لا ردّ فعل. الرضيع سيفرضه عليك على أي حال، والقيادة وأنت متعب على نزول جبلي هي المكان الذي تسوء فيه الأمور.</p>
+  </div>
+</section>
+
+<!-- ============ 10. الأمور الجسيمة ============ -->
+<section id="serious">
+  <div class="sec-head">
+    <div class="diamond"><span>10</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Schwere Delikte</p>
+      <h2>الأشياء التي تنهي الإجازة</h2>
+    </div>
+  </div>
+  <p class="lede">كل ما سبق يكلّف مالًا. هذه تكلّف الرخصة أو السيارة أو ما هو أسوأ.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-alcohol"/></svg><div class="rule-cap">الحد 0.5 غ/ل</div></div>
+    <div class="rule-body">
+      <h4>الكحول</h4>
+      <p>الحد هو <b>أقل من <span class="num">0.5</span> غرام كحول لكل لتر دم</b> (أي <span class="num">0.05٪</span>، أو <span class="num">0.25</span> مغ/ل في الزفير). والشرطة تجري فحوصًا على الطريق بشكل روتيني، ورفض فحص النفس يُعامَل معاملة الرسوب فيه.</p>
+      <table>
+        <thead><tr><th>نسبة الكحول</th><th class="n">الغرامة</th><th>العاقبة</th></tr></thead>
+        <tbody>
+          <tr><td>0.5 – 0.79 ‰</td><td class="n">€300–3,700</td><td>تُسجَّل في السجل المروري</td></tr>
+          <tr><td>0.8 – 1.19 ‰</td><td class="n">€800–3,700</td><td>سحب الرخصة في الحال، شهر على الأقل</td></tr>
+          <tr><td>1.2 – 1.59 ‰</td><td class="n">€1,200–4,400</td><td>4 أشهر على الأقل، مع دورة تأهيل</td></tr>
+          <tr><td>1.6 ‰ فأكثر</td><td class="n">€1,600–5,900</td><td>6 أشهر على الأقل، مع فحص طبي ونفسي</td></tr>
+        </tbody>
+      </table>
+      <p>وبعد حادث فوق <span class="num">0.8</span> بالألف يسقط التأمين الشامل والتأمين القانوني تمامًا، ويستطيع تأمين الطرف الثالث الرجوع على السائق بما يصل إلى <b><span class="num">11,000</span> يورو</b>.</p>
+      <p><b>القاعدة الآمنة في هذه الرحلة هي الصفر.</b> ثقافة النمسا تجاه كأس نبيذ مع الغداء متسامحة؛ أما التطبيق فلا. وحساب «كأس واحد» غير موثوق. الجسم يتخلص من نحو <span class="num">0.1</span> بالألف في الساعة، فسهرة متأخرة قد تلاحقك عند الإفطار.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-phone"/></svg><div class="rule-cap">بالبلوتوث فقط</div></div>
+    <div class="rule-body">
+      <h4>الهاتف</h4>
+      <p>لا يجوز استخدام الهاتف أثناء القيادة إلا عبر نظام يدوي حر. أما إمساكه — بما في ذلك عند إشارة حمراء، وبما في ذلك لقراءة رسالة — فغرامة فورية <b><span class="num">50</span> يورو</b>، تصل إلى نحو <span class="num">72</span> يورو إذا حُرِّر بها محضر بدل تسويتها في الحال.</p>
+      <p>ثبّت الهاتف في حاملة قبل أن تنطلق، وأدخل الوجهة قبل أن تتحرك، وسلّم الهاتف لراكب لأي شيء آخر.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 130 74" style="max-width:88px"><use href="#s-section"/></svg><div class="rule-cap">اتركها في البيت</div></div>
+    <div class="rule-body">
+      <h4>كاميرا لوحة القيادة مشكلة قانونية في النمسا</h4>
+      <p>امتلاكها وتركيبها لا بأس به. <b>أما التسجيل المستمر فلا.</b> هيئة حماية البيانات النمساوية تعتبر الكاميرا التي تعمل باستمرار مراقبة غير مشروعة للفضاء العام، لأنها تلتقط وجوه ولوحات أشخاص لا علاقة لهم بالأمر.</p>
+      <p>ونشر هذه اللقطات، بل وحتى تسليمها للشرطة للإبلاغ عن أحدهم، قد يكون في ذاته مخالفة ويعرّضك لدعاوى مدنية. أما التسجيل القصير المرتبط بواقعة تحدث لك أنت فيقع في نطاق ضيق مسموح.</p>
+      <p>أبسط جواب لإجازة أسبوع: لا تشغّلها.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>أمران أصغر يستحقان المعرفة</h4>
+    <ul>
+      <li><b>الكلاكس.</b> في النمسا الكلاكس أداة تحذير لا أداة تواصل، ولا يكاد يُستخدم داخل المدن إطلاقًا. استخدامه من الضيق يلفت الأنظار إليك فورًا، وهناك شوارع ممنوع فيها صراحةً. إن احتجت فعلًا لتنبيه أحدهم فأومض بالأنوار.</li>
+      <li><b>الأنوار في النهار</b> ليست إلزامية للسيارات، لكن تشغيل الأنوار المنخفضة يجعل سيارة كبيرة أوضح بكثير في ظل الوديان وعند مداخل الأنفاق. اترك الأنوار على وضع «أوتوماتيك» وانسَ الموضوع. أما أنوار الضباب فللضباب الحقيقي فقط.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 11. الطوارئ ============ -->
+<section id="emergency">
+  <div class="sec-head">
+    <div class="diamond"><span>11</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Im Notfall</p>
+      <h2>إذا حدث شيء</h2>
+    </div>
+  </div>
+
+  <dl class="facts">
+    <div class="fact"><dt>كل الطوارئ</dt><dd>112<small>من أي هاتف، مجانًا، بالإنجليزية</small></dd></div>
+    <div class="fact"><dt>الإسعاف</dt><dd>144<small><span class="lat">Rettung</span></small></dd></div>
+    <div class="fact"><dt>الشرطة</dt><dd>133<small><span class="lat">Polizei</span></small></dd></div>
+    <div class="fact"><dt>الإطفاء</dt><dd>122<small><span class="lat">Feuerwehr</span></small></dd></div>
+    <div class="fact"><dt>إنقاذ الجبال</dt><dd>140<small><span class="lat">Bergrettung</span></small></dd></div>
+    <div class="fact"><dt>الأعطال</dt><dd>120 / 123<small><span class="lat">ÖAMTC</span> / <span class="lat">ARBÖ</span></small></dd></div>
+  </dl>
+  <p style="margin-top:14px">احفظ هذه الأرقام قبل السفر. واحفظ أيضًا رقم المساعدة على مدار الساعة الخاص بشركة التأجير من العقد. واعلم أن هواتف الطوارئ البرتقالية الموجودة كل كيلومترين على الطرق السريعة تصلك مباشرةً بغرفة التحكم وتحدّد موقعك آليًا.</p>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-kit"/></svg><div class="rule-cap">عطل</div></div>
+    <div class="rule-body">
+      <h4>إذا توقفت السيارة على طريق سريع</h4>
+      <ol>
+        <li>أضئ أنوار التحذير فورًا، وانحرف إلى كتف الطريق قدر المستطاع — ويفضّل خلف الخط الأبيض.</li>
+        <li><b>ارتدِ السترة العاكسة قبل أن تفتح الباب.</b></li>
+        <li>أنزل كل الركاب من الأبواب <b>اليمنى</b>، وكل منهم بسترته، إلى ما وراء الحاجز على المنحدر. لا أحد يبقى في السيارة ولا أحد يقف أمامها.</li>
+        <li>امشِ <b>خلف</b> الحاجز وضع مثلث التحذير على بُعد 100 متر على الأقل قبل السيارة في اتجاه القادمين.</li>
+        <li>اتصل بالرقم 120 أو بخط مساعدة شركة التأجير. أعطهم رقم الطريق واتجاه سيرك وأقرب علامة كيلومترية على الأعمدة الزرقاء الصغيرة على جانب الطريق.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-sign"><svg class="sign" viewBox="0 0 100 100"><use href="#s-firstaid"/></svg><div class="rule-cap">بعد الحادث</div></div>
+    <div class="rule-body">
+      <h4>إذا وقع حادث</h4>
+      <ul>
+        <li><b>يجب أن تتوقف.</b> مغادرة موقع أي حادث مسألة جنائية.</li>
+        <li>أمّن الموقع: أنوار تحذير، سترات، مثلث. وانقل الناس إلى مكان آمن قبل أي شيء آخر.</li>
+        <li><b>إذا أُصيب أحد، فأنت ملزم بتقديم المساعدة وبالاتصال بـ144 أو 112.</b> والامتناع عن الإنقاذ بعد حادث تسبّبت فيه يكلّفك الرخصة مباشرة.</li>
+        <li>اتصل بالشرطة (133) كلما وُجدت إصابات، وكلما رفض الطرف الآخر تبادل البيانات، وكلما كنت غير متأكد. وإذا لم يُصب أحد وتبادل الطرفان البيانات كاملة فحضور الشرطة غير مطلوب — لكن مع سيارة مؤجَّرة، احصل على محضر شرطة على أي حال، فشركات التأجير تطلبه كثيرًا.</li>
+        <li>تبادلوا الأسماء والعناوين وأرقام اللوحات وشركات التأمين وأرقام الوثائق. واملأ استمارة الحادث الأوروبية الموجودة في الدرج — وهي بلغتين ويوقّع عليها السائقان معًا.</li>
+        <li>صوّر كل شيء: المركبتين، واللوحتين، والطريق، واللوحات الإرشادية، وآثار الفرامل، ووضع السيارتين قبل تحريك أي شيء.</li>
+        <li>ثم اتصل بشركة التأجير. ولا توافق على أي تسوية نقدية ودّية.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card note">
+    <h4>إذا أوقفتك الشرطة</h4>
+    <p>توقف بسرعة وأمان، وأطفئ المحرك، وابقَ في السيارة، وأبقِ يديك ظاهرتين. سلّم الرخصة والرخصة الدولية ورخصة التسيير عند الطلب. الضباط النمساويون مهذبون وإجرائيون، وكثير منهم يتحدث الإنجليزية. لا يوجد ما يُتفاوض عليه ولا ما يدعو للتوتر — لكن الجدال أو المماطلة يحوّلان غرامة فورية صغيرة إلى إجراء رسمي بغرامة أكبر.</p>
+  </div>
+</section>
+
+<!-- ============ 12. معجم اللوحات ============ -->
+<section id="signs">
+  <div class="sec-head">
+    <div class="diamond"><span>12</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Verkehrszeichen</p>
+      <h2>اللوحات التي يجب أن تعرفها بمجرد رؤيتها</h2>
+    </div>
+  </div>
+  <p class="lede">اللوحات النمساوية تتبع النمط الأوروبي: الدوائر الحمراء تمنع، والمثلثات الحمراء تحذّر، والمربعات الزرقاء تُعلم، والدوائر الزرقاء تأمر. تعلّم هذه الخمس عشرة وستقرأ أي طريق هنا تقريبًا.</p>
+
+  <div class="glossary">
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-sp50"/></svg><b>Höchstgeschwindigkeit</b><span>الحد الأقصى للسرعة</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-yield"/></svg><b>Vorrang geben</b><span>أعطِ الأولوية</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-stop"/></svg><b>Halt</b><span>قف وقوفًا تامًا</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-priority"/></svg><b>Vorrangstraße</b><span>الأولوية لك</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-roundabout"/></svg><b>Kreisverkehr</b><span>دوّار</span></div>
+    <div class="gl"><svg viewBox="0 0 130 60"><use href="#s-ortstafel"/></svg><b>Ortstafel</b><span>بداية البلدة — 50 كم/س</span></div>
+    <div class="gl"><svg viewBox="0 0 130 60"><use href="#s-ortsende"/></svg><b>Ortsende</b><span>نهاية البلدة — 100 كم/س</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-motorway"/></svg><b>Autobahn</b><span>أوتوستراد، 130 كم/س</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-express"/></svg><b>Autostraße</b><span>طريق سريع، 100 كم/س</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-crossing"/></svg><b>Schutzweg</b><span>ممر مشاة</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-noentry"/></svg><b>Einfahrt verboten</b><span>ممنوع الدخول</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-nopark"/></svg><b>Parken verboten</b><span>ممنوع الوقوف</span></div>
+    <div class="gl"><svg viewBox="0 0 100 100"><use href="#s-tunnel"/></svg><b>Tunnel</b><span>نفق — أضئ الأنوار</span></div>
+    <div class="gl"><svg viewBox="0 0 100 92"><use href="#s-descent"/></svg><b>Gefälle</b><span>منحدر شديد — خفّض الغيار</span></div>
+    <div class="gl"><svg viewBox="0 0 130 60"><use href="#s-crossbuck"/></svg><b>Andreaskreuz</b><span>مزلقان قطار أمامك</span></div>
+  </div>
+
+  <div class="card" style="margin-top:26px">
+    <h4>كلمات ستقرأها على اللوحات وفي الأوراق</h4>
+    <div class="grid2">
+      <ul style="margin:0">
+        <li><b class="lat">Ausfahrt</b> — مخرج</li>
+        <li><b class="lat">Einfahrt</b> — مدخل</li>
+        <li><b class="lat">Umleitung</b> — تحويلة</li>
+        <li><b class="lat">Baustelle</b> — أعمال طرق</li>
+        <li><b class="lat">Stau</b> — ازدحام</li>
+        <li><b class="lat">Gesperrt</b> — مغلق</li>
+        <li><b class="lat">Anrainer frei</b> — يُستثنى السكان</li>
+      </ul>
+      <ul style="margin:0">
+        <li><b class="lat">Maut</b> — رسوم مرور</li>
+        <li><b class="lat">Rastplatz</b> — استراحة</li>
+        <li><b class="lat">Tankstelle</b> — محطة وقود</li>
+        <li><b class="lat">Parkhaus / Tiefgarage</b> — جراج / جراج تحت الأرض</li>
+        <li><b class="lat">Werktags</b> — أيام العمل (الاثنين–السبت)</li>
+        <li><b class="lat">Ausgenommen</b> — باستثناء</li>
+        <li><b class="lat">Halten verboten</b> — ممنوع التوقف نهائيًا</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13. قوائم المراجعة ============ -->
+<section id="checklist">
+  <div class="sec-head">
+    <div class="diamond"><span>13</span></div>
+    <div class="sec-titles">
+      <p class="eyebrow">Checkliste</p>
+      <h2>قائمتا مراجعة</h2>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>قبل السفر</h4>
+      <ul class="check">
+        <li>استخراج رخصة القيادة الدولية من مصر</li>
+        <li>الرخصة سارية طوال مدة الرحلة</li>
+        <li>حجز كرسي الطفل من شركة التأجير، أو تجهيز كرسيكم</li>
+        <li>تسجيل أي سائق ثانٍ في الحجز بالاسم</li>
+        <li>تأكيد أن المركبة المحجوزة أقل من 3.5 طن</li>
+        <li>حفظ أرقام الطوارئ في الهاتف</li>
+        <li>تنزيل خرائط إقليم سالزبورغ للاستخدام دون إنترنت</li>
+        <li>تجهيز حاملة الهاتف</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>قبل الخروج من موقف شركة التأجير</h4>
+      <ul class="check">
+        <li>تأكيد وجود ملصق الطرق على رقم اللوحة</li>
+        <li>كتابة ارتفاع السيارة ولصقه على لوحة القيادة</li>
+        <li>العثور على مثلث التحذير وحقيبة الإسعافات والسترات وعدّها</li>
+        <li>تأكيد نوع الوقود</li>
+        <li>تركيب كرسي الطفل وشدّه للتأكد</li>
+        <li>فحص حالة الوسادة الهوائية الأمامية</li>
+        <li>ضبط المرايا واختبار كاميرا الرجوع ومحاولة ركن واحدة</li>
+        <li>تصوير الأضرار الموجودة مسبقًا، بما فيها السقف</li>
+        <li>تحديد مكان الغيار اليدوي للنزول الجبلي</li>
+        <li>إدخال الوجهة في الملاحة قبل التحرك</li>
+        <li>شراء قرص وقوف أزرق وتركه في الدرج</li>
+        <li>استلام تذكرة تنقّل الضيوف عند تسجيل الوصول بالفندق</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card ok" style="margin-top:22px">
+    <h4>خمس عادات احملها طوال الأسبوع</h4>
+    <ol>
+      <li>قُد بالرقم المكتوب على اللوحة، لا بالرقم الذي تظن أنك تستطيع الإفلات به.</li>
+      <li>عند تقاطع بلا لوحات، انظر يمينًا أولًا.</li>
+      <li>وجود شخص ينتظر عند ممر المشاة يعني أن تقف.</li>
+      <li>تباطؤ السير أمامك على طريق سريع يعني أن تنزاح الآن.</li>
+      <li>في النزول، خفّض غيارًا واترك الفرامل.</li>
+    </ol>
+  </div>
+</section>
+
+</div><!-- /wrap -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <h4>عن هذا الدليل</h4>
+    <p>أُعدّ لرحلة واحدة: من فيينا إلى تسيل أم زيه ومنطقة سالزبورغ المحيطة، لمدة أسبوع في سبتمبر 2026، في سيارة مرسيدس <span class="lat">Vito</span> بتسعة مقاعد تقلّ سبعة أشخاص بينهم رضيع.</p>
+    <p>القواعد والأسعار والعقوبات كما نشرتها في منتصف 2026 هيئة <span class="lat">ASFINAG</span> (الرسوم والملصق)، وبلدية فيينا (الوقوف)، وشركة <span class="lat">Grossglockner Hochalpenstrassen AG</span> (رسوم الطرق الجبلية)، ونادي <span class="lat">ÖAMTC</span> (العقوبات وقواعد الرخص)، وقانون المرور النمساوي. ومبالغ الغرامات تختلف بين الأقاليم، والأرقام المذكورة نموذجية لا مضمونة — والحدود القصوى في القانون أعلى بكثير. كما يجري توحيد جدول العقوبات النمساوي اعتبارًا من 1 يناير 2027، فستتغير المبالغ بعد هذه الرحلة.</p>
+    <p>راجع أي معلومة مرتبطة بالوقت قبل السفر: <a href="https://www.asfinag.at">asfinag.at</a> للرسوم وحالة الطرق، و<a href="https://www.grossglockner.at">grossglockner.at</a> لمواعيد الطريق الجبلي وكاميراته الحية، و<a href="https://www.oeamtc.at">oeamtc.at</a> للقواعد والمساعدة على الطريق.</p>
+  </div>
+</footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
